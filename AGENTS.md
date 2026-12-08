@@ -1,7 +1,8 @@
-# Orb Run: OpenGame starter
+# Hold Your Peace: OpenGame notes
 
-A Three.js game built with Vite, wired to the OpenGame SDK. Change the game; keep the
-platform wiring in `src/main.js` (`og.init`, `og.ready`, `og.onPause`, the leaderboard).
+A Three.js game built with Vite, wired to the OpenGame SDK. Keep the platform wiring in
+`src/main.js` (`og.init`, `og.ready`, `og.onPause`). See `CLAUDE.md` and `docs/` for what
+this game is and how it is being built.
 
 ## Run it
 
@@ -9,10 +10,6 @@ platform wiring in `src/main.js` (`og.init`, `og.ready`, `og.onPause`, the leade
 npm install
 npm run dev          # http://localhost:5173, with the SDK's local mock
 ```
-
-Build it inside a checkout of the OpenGame repository: `npm install` takes the SDK from
-`packages/sdk` through the `file:` path in `package.json`. The `.npmrc` stops npm from
-fetching any other package under the `@opengamehq` name.
 
 ## Put it on OpenGame
 
@@ -30,7 +27,7 @@ The CLI's `AGENTS.md` has the full runbook.
 
 ## Rules for this game
 
-- This starter uses Three.js in a desktop browser. Other engines have their own export guides. An explicit portrait lock, a touch-only game or a fixed portrait canvas is a warning with
+- This game uses Three.js in a desktop browser. An explicit portrait lock, a touch-only game or a fixed portrait canvas is a warning with
   `fault: unknown`, which a reviewer decides.
 - The game may call AI models, third-party APIs and servers of your own over `https:` or
   `wss:`. Keep API keys on your server, never in the game. It must still draw its first
@@ -41,8 +38,7 @@ The CLI's `AGENTS.md` has the full runbook.
 - For multiplayer, share `og.invite.link(code)`, the game's opengame.io page with
   `?join=CODE`, and join a player whose `og.invite.code` is set straight to that lobby.
   PeerJS setup and game servers: https://docs.opengame.io/guides/multiplayer
-- Scores are claims. The `sparks` board and its bounds are in `opengame.json`; a new
-  board needs an entry there first.
+- Scores are claims. Any leaderboard and its bounds go in `opengame.json` first.
 - `opengame.json` has the title, description and genre. Update them when the game
   changes. `opengame check` fails a description that is too short.
 

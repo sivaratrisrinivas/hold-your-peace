@@ -1,11 +1,8 @@
 {
-  "title": "Orb Run",
-  "description": "Steer a glowing orb around a dark arena and collect as many sparks as you can in sixty seconds.",
+  "title": "Hold Your Peace",
+  "description": "Seat the wedding guests so nobody starts a fight. You only learn the grudges by eavesdropping.",
   "genre": "puzzle-casual",
   "build": { "command": "npm run build", "output": "dist" },
-  "controls": ["keyboard", "mouse"],
-  "leaderboards": [
-    { "key": "sparks", "order": "desc", "label": "Sparks in a minute", "min": 0, "max": 500 }
-  ],
+  "controls": ["mouse", "keyboard"],
   "sdk": "^0.1"
 }
