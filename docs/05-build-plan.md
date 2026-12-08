@@ -48,6 +48,11 @@ Real physics · endless mode · "Speak Now" reverse mode · Meshy 3D models · l
 - **First-minute test (13 Dec):** hand the game to someone who has not read these docs and say nothing. If they have not worked out that hovering a guest makes them talk, and that seating is the goal, within 60 seconds, the first minute needs work before day 5.
 - **If 30% of the time disappears:** cut to 8 levels and drop the wedding photo. Keep the notebook.
 
+## Open decisions
+
+- **Four tables in the hall (by ~14 Dec).** Levels 11–12 need four tables; the hall is built and framed for two. The level file already carries its own table list (`docs/02-game-design.md`), so the hall should take its tables from the level when the loader lands (Fri 11 Dec) instead of being widened by hand now.
+- **The ElevenLabs track question** (`docs/03-audio.md`) needs an answer before **Fri 11 Dec**, the day levels 1–3 audio is written. Until then: pre-generated files only, no live calls, per CLAUDE.md rule 3.
+
 ## Detail pass (17 Dec)
 
 On the title screen, levels 1–3, dinner playout, results/photo and the listing, find and fix or cut: typos · placeholder text · console errors · default page title or favicon · missing hover states · fake-feeling names or lines · audio clipping or volume jumps · text too small to read · anything that breaks on window resize.

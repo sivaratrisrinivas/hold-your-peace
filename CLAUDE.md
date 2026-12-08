@@ -28,5 +28,5 @@ A browser game for **OpenGame Game Jam #1** (opengame.io/jam). Solo developer, f
 
 ## Status
 
-- Setting: **Indian wedding (default)** — names, voices and decor only; confirm on day 1.
+- Setting: **Indian wedding — confirmed on day 1.** Names, voices and decor all follow it.
 - Open question: whether pre-generated ElevenLabs audio qualifies for the ElevenLabs track (asked on the jam Discord). Until answered, build with pre-generated files.
