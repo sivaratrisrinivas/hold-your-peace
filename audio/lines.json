@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "note": "Every clip the game plays, one entry each. `id` is the filename in public/audio/ and the name other data files refer to by. Levels 2 and 3 are written once their level files and cast exist — see docs/05, Fri 11 Dec.",
+    "loudness": "-16 LUFS"
+  },
+  "lines": [
+    { "id": "host_l1_intro", "voice": "host", "text": "Please, just get them seated before the speeches.", "style": "warm" },
+
+    { "id": "l01_meena_1", "voice": "meena", "text": "If Lata sits with me, I'm leaving.", "style": "whisper" },
+
+    { "id": "l01_meena_happy1", "voice": "meena", "text": "Now this is a proper wedding seat.", "style": "pleased" },
+    { "id": "l01_meena_happy2", "voice": "meena", "text": "Lovely. Absolutely lovely.", "style": "pleased" },
+    { "id": "l01_meena_annoyed1", "voice": "meena", "text": "I asked for the far chair.", "style": "annoyed" },
+    { "id": "l01_meena_annoyed2", "voice": "meena", "text": "Not next to her.", "style": "annoyed" },
+    { "id": "l01_meena_fight1", "voice": "meena", "text": "You knew exactly what you were doing!", "style": "shout" },
+    { "id": "l01_meena_fight2", "voice": "meena", "text": "Say that again, I dare you.", "style": "shout" },
+
+    { "id": "l01_lata_happy1", "voice": "lata", "text": "This table will do nicely.", "style": "pleased" },
+    { "id": "l01_lata_happy2", "voice": "lata", "text": "Right next to the flowers.", "style": "pleased" },
+    { "id": "l01_lata_annoyed1", "voice": "lata", "text": "Who chose this chair?", "style": "annoyed" },
+    { "id": "l01_lata_annoyed2", "voice": "lata", "text": "I'd rather stand.", "style": "annoyed" },
+    { "id": "l01_lata_fight1", "voice": "lata", "text": "Don't you start with me.", "style": "shout" },
+    { "id": "l01_lata_fight2", "voice": "lata", "text": "Everyone heard you say that.", "style": "shout" },
+
+    { "id": "l01_ravi_happy1", "voice": "ravi", "text": "Good spot, this one.", "style": "pleased" },
+    { "id": "l01_ravi_happy2", "voice": "ravi", "text": "Close to the food, perfect.", "style": "pleased" },
+    { "id": "l01_ravi_annoyed1", "voice": "ravi", "text": "Bit cramped here.", "style": "annoyed" },
+    { "id": "l01_ravi_annoyed2", "voice": "ravi", "text": "I'll squeeze in, I suppose.", "style": "annoyed" },
+    { "id": "l01_ravi_fight1", "voice": "ravi", "text": "That's enough out of you.", "style": "shout" },
+    { "id": "l01_ravi_fight2", "voice": "ravi", "text": "Take it outside!", "style": "shout" },
+
+    { "id": "l01_priya_happy1", "voice": "priya", "text": "Oh, I love this table.", "style": "pleased" },
+    { "id": "l01_priya_happy2", "voice": "priya", "text": "Right where I wanted to be.", "style": "pleased" },
+    { "id": "l01_priya_annoyed1", "voice": "priya", "text": "This chair is wobbly.", "style": "annoyed" },
+    { "id": "l01_priya_annoyed2", "voice": "priya", "text": "Couldn't I sit elsewhere?", "style": "annoyed" },
+    { "id": "l01_priya_fight1", "voice": "priya", "text": "Oh, honestly!", "style": "shout" },
+    { "id": "l01_priya_fight2", "voice": "priya", "text": "You take that back.", "style": "shout" }
+  ],
+  "sfx": [
+    { "id": "sfx_hall", "text": "Warm indoor wedding reception room ambience, quiet crowd chatter and distant sitar", "loop": true },
+    { "id": "sfx_chime", "text": "Short warm bell chime, one clear note", "loop": false },
+    { "id": "sfx_crash", "text": "Dinner plate smashing on a hard floor", "loop": false },
+    { "id": "sfx_gasp", "text": "Small crowd gasping in surprise", "loop": false }
+  ]
+}
