@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { og } from "@opengamehq/sdk";
 import manifest from "../opengame.json";
+import level1 from "./data/levels/01.json";
 import { buildHall } from "./scene/hall.js";
 import { createSeating } from "./game/seating.js";
 
@@ -27,8 +28,19 @@ scene.fog = new THREE.Fog(0x2a1c14, 26, 60);
 
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 
-const hall = buildHall(scene);
-const seating = createSeating(scene, hall.seats);
+// The level being played. Everything that differs between levels — how many tables, how
+// many chairs, who is at the wedding — is in the level file, so the hall is built from
+// `level.tables` and the queue from `level.guests`. There is no level select yet; this
+// is the one level that loads.
+//
+// The import is a static one rather than a fetch: the level is a module, so it is in the
+// bundle, it needs no request, and the first frame draws offline. docs/04 wants levels
+// read as data files, and a bundled JSON file is still a data file — the only cost is
+// that a new level means a rebuild, which a 12-level game with a 3-second load can pay.
+const level = level1;
+
+const hall = buildHall(scene, level.tables);
+const seating = createSeating(scene, hall.seats, level);
 
 // The camera is fixed: it never moves or turns during play, which keeps dragging simple
 // because a point under the mouse maps to the same spot on the floor every frame.

@@ -9,7 +9,7 @@ import {
   updateGuest,
 } from "../scene/guest.js";
 import { TABLE_DROP_RADIUS } from "../scene/hall.js";
-import { CAST, queueSlot } from "../data/cast.js";
+import { characterById, queueSlot } from "../data/cast.js";
 
 // Dragging guests onto seats. This decides everything the player can do to a guest:
 // what can be picked up, what a held guest is over, and what happens on release.
@@ -28,11 +28,16 @@ const pointer = new THREE.Vector2();
 const floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const hitPoint = new THREE.Vector3();
 
-export function createSeating(scene, seats) {
+// `level.guests` is the level's own cast, listed in its own file, so seating the right
+// people for this level is a map over that list rather than a separate list to keep in
+// step. A name in a level that has no character entry is a data bug, not a silent gap.
+export function createSeating(scene, seats, level) {
   const guests = [];
   const seatById = new Map(seats.map((s) => [s.id, s]));
 
-  CAST.forEach((character, index) => {
+  level.guests.forEach((id, index) => {
+    const character = characterById.get(id);
+    if (!character) throw new Error(`level ${level.id} names an unknown guest: ${id}`);
     const guest = createGuest(character);
     const slot = queueSlot(index);
     guest.home.set(slot.x, QUEUE_Y, slot.z);
@@ -53,6 +58,7 @@ export function createSeating(scene, seats) {
     dragPoint: new THREE.Vector3(),
     seatedCount: 0,
     onChange: null, // called with seatedCount after every seat or unseat
+    onHover: null, // called with the guest the pointer has just entered, or null
   };
 
   // Set once main.js knows its camera. Input cannot be handled before then.
@@ -77,10 +83,21 @@ export function createSeating(scene, seats) {
     // last drawn. Refresh them or the pick would read the previous frame's positions.
     scene.updateMatrixWorld(true);
     setPointer({ clientX: lastPointer.x, clientY: lastPointer.y });
-    state.hovered = pickGuest();
+    applyHover();
+  }
+
+  // The one place hover is decided: what is under the pointer, then the faces to match.
+  // `state.hovered` is what the outside world reads — a gossip line is played from it —
+  // so it is set here rather than by the caller, and a change is reported once: hovering
+  // the same guest across ten mouse moves must not play its line ten times.
+  function applyHover() {
+    const hovered = pickGuest();
+    const changed = hovered !== state.hovered;
+    state.hovered = hovered;
     for (const guest of guests) {
-      setGuestExpression(guest, guest === state.hovered ? "happy" : "calm");
+      setGuestExpression(guest, guest === hovered ? "happy" : "calm");
     }
+    if (changed) state.onHover?.(hovered);
   }
 
   function pickGuest() {
@@ -149,10 +166,7 @@ export function createSeating(scene, seats) {
         return;
       }
 
-      state.hovered = pickGuest();
-      for (const guest of guests) {
-        setGuestExpression(guest, guest === state.hovered ? "happy" : "calm");
-      }
+      applyHover();
     });
 
     addEventListener("pointerdown", (event) => {

@@ -1,0 +1,28 @@
+{
+  "id": 1,
+  "title": "First table",
+  "intro": "host_l1_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 }
+  ],
+  "guests": ["meena", "lata", "ravi", "priya"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "meena",
+      "line": "l01_meena_1",
+      "text": "If Lata sits with me, I'm leaving.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    }
+  ]
+}

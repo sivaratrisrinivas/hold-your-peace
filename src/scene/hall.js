@@ -1,24 +1,29 @@
 import * as THREE from "three";
 
 // The hall: the room every level is seated in. Simple shapes only, built around the
-// origin and measured in metres. `buildHall` returns the centre and radius of a
-// bounding sphere around the seating, which is what the fixed camera frames.
+// origin and measured in metres. The walls, floor, lights and decor are fixed; the
+// tables come from the level being played, so level 12's four tables need no change
+// here. `buildHall` returns the centre and radius of a bounding sphere around the
+// seating, which is what the fixed camera frames.
 
 export const HALL = { width: 26, depth: 20, wallHeight: 12 };
 
-const TABLE = { height: 0.74, radius: 1.25 };
-
-// Four chairs a table, set at the diagonals so none of them hides behind the table
-// from the fixed camera. `orbit` is how far a chair centre sits from its table's centre.
-const SEAT = {
-  orbit: 1.72,
-  angles: [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4],
+const TABLE = {
+  height: 0.74,
+  radius: 1.25,
+  // The depth every table sits at: the line the fairy-light swags hang above, so the
+  // lamp over each table lands on the table rather than in front of it.
+  rowZ: -1.4,
+  // How far apart tables stand while there is room for it. Two tables get the roomy
+  // spacing the hall was framed at; more tables tighten it (see `layout`).
+  spacing: 8.6,
 };
 
-const TABLES = [
-  { x: -4.3, z: -1.4 },
-  { x: 4.3, z: -1.4 },
-];
+// A chair's centre sits `orbit` from its table's centre, and the chair itself is half a
+// metre wide. `angles` sets the chairs at the diagonals for a four-top so none of them
+// hides behind the table from the fixed camera; other seat counts spread evenly, with
+// the same +0.5 offset that puts a four-top exactly on the diagonals.
+const SEAT = { orbit: 1.72, chairHalf: 0.27, wallGap: 1.0 };
 
 // How close the pointer's floor point must come to a chair for a drop to land on it.
 // Halfway between the table's edge and a chair's centre, plus about a body's width, so
@@ -35,9 +40,29 @@ const COLORS = {
   marigold: 0xf5a623,
 };
 
-export function buildHall(scene) {
+// One row of tables, centred on the hall's centre line and all at the same depth. The
+// spacing stays at TABLE.spacing while it fits and shrinks as tables are added: the hall
+// is 26 m wide and the walls do not move for level 12's four tables, so the gap is what
+// gives. `widest` is the spacing at which the outermost chairs just clear the walls.
+function layout(levelTables) {
+  const count = levelTables.length;
+  const chairReach = SEAT.orbit + SEAT.chairHalf;
+  const widest = (HALL.width - 2 * SEAT.wallGap - 2 * chairReach) / Math.max(1, count - 1);
+  const spacing = Math.min(TABLE.spacing, widest);
+  const first = -((count - 1) / 2) * spacing;
+  return levelTables.map((table, index) => ({
+    ...table,
+    index,
+    x: first + index * spacing,
+    z: TABLE.rowZ,
+  }));
+}
+
+export function buildHall(scene, levelTables) {
   const hall = new THREE.Group();
   scene.add(hall);
+
+  const tables = layout(levelTables);
 
   // The docs ask for reused geometries and materials, so each one is made once here
   // and shared by every mesh that needs it.
@@ -82,7 +107,7 @@ export function buildHall(scene) {
 
   const seats = [];
 
-  for (const [tableIndex, table] of TABLES.entries()) {
+  for (const table of tables) {
     const cloth = new THREE.Mesh(geometry.tableCloth, materials.cloth);
     cloth.position.set(table.x, TABLE.height / 2, table.z);
     cloth.castShadow = true;
@@ -95,7 +120,8 @@ export function buildHall(scene) {
     top.receiveShadow = true;
     hall.add(top);
 
-    for (const [seatIndex, angle] of SEAT.angles.entries()) {
+    for (let seatIndex = 0; seatIndex < table.seats; seatIndex++) {
+      const angle = ((seatIndex + 0.5) * 2 * Math.PI) / table.seats;
       const chair = new THREE.Group();
       chair.position.set(table.x + Math.cos(angle) * SEAT.orbit, 0, table.z + Math.sin(angle) * SEAT.orbit);
       // Turn the chair to face its table. A y-rotation of `a` sends the chair's local
@@ -122,8 +148,8 @@ export function buildHall(scene) {
       // uses: a thin backrest is a hard thing to hit exactly, and a drop should land on
       // the chair the player aimed at, not on the sliver of wood under the cursor.
       seats.push({
-        id: `t${tableIndex + 1}s${seatIndex + 1}`,
-        table: tableIndex,
+        id: `${table.id}s${seatIndex + 1}`,
+        table: table.index,
         index: seatIndex,
         x: chair.position.x,
         z: chair.position.z,
@@ -135,9 +161,10 @@ export function buildHall(scene) {
     }
   }
 
-  // Two swags of fairy lights and a marigold garland along the back wall. The two
-  // swags run above the tables so the light that hangs on them lands where people sit.
-  const tableRow = TABLES[0].z;
+  // Two swags of fairy lights and a marigold garland along the back wall. The swags run
+  // the width of the hall rather than the width of the seating, so they stay where they
+  // are as tables are added, and the light that hangs on them still lands on the tables.
+  const tableRow = TABLE.rowZ;
   const swags = [
     strand(new THREE.Vector3(-12, 4.1, tableRow), new THREE.Vector3(12, 4.1, tableRow), 26, 0.55),
     strand(new THREE.Vector3(-12, 4.1, -6.4), new THREE.Vector3(12, 4.1, -6.4), 26, 0.55),
@@ -151,7 +178,7 @@ export function buildHall(scene) {
   //   1 hemisphere   — soft warm fill from above, casts nothing
   //   1 directional  — the key, and the only shadow caster in the game
   //   1 directional  — a weak fill from the other side, no shadow
-  //   2 point lights — one hung over each table, a fixed set, never added or switched off
+  //   n point lights — one hung over each table, a fixed set, never added or switched off
   //
   // The fill is what stops a wall failing to read. The key comes from the right, so on
   // its own it lights the left wall and leaves the right one at a grazing angle, crushed
@@ -164,8 +191,11 @@ export function buildHall(scene) {
   key.shadow.mapSize.set(2048, 2048);
   // The shadow box only covers the seating rather than the whole hall, which keeps the
   // shadow texels dense. It never moves and the camera is fixed, so shadow edges cannot
-  // crawl while the player plays — there is nothing here that needs following.
-  const shadowBox = 8.5;
+  // crawl while the player plays — there is nothing here that needs following. It is
+  // sized from the seating, so four tables widen it rather than losing the shadows of
+  // the chairs at the ends.
+  const reach = Math.max(...tables.map((table) => Math.abs(table.x))) + SEAT.orbit + 0.7;
+  const shadowBox = reach * 1.26;
   key.shadow.camera.left = -shadowBox;
   key.shadow.camera.right = shadowBox;
   key.shadow.camera.top = shadowBox;
@@ -187,16 +217,15 @@ export function buildHall(scene) {
   // The range is sized from the hang height: a light whose range ends around 2.3 times
   // its height still has useful power at the table top, and it stops well short of the
   // back wall, so no lamp paints a hotspot on it.
-  for (const table of TABLES) {
+  for (const table of tables) {
     const lamp = new THREE.PointLight(0xffc98a, 15, 8, 2);
     lamp.position.set(table.x, 4.2, table.z);
     hall.add(lamp);
   }
 
   // The camera frames this sphere, derived from the layout so it tracks any change here.
-  const reach = Math.abs(TABLES[0].x) + SEAT.orbit + 0.7;
   return {
-    center: new THREE.Vector3(0, 1.1, TABLES[0].z - 0.9),
+    center: new THREE.Vector3(0, 1.1, tableRow - 0.9),
     radius: reach * 1.22,
     seats,
   };
