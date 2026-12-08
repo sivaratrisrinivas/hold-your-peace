@@ -171,6 +171,10 @@ export function createSeating(scene, seats, level) {
 
     addEventListener("pointerdown", (event) => {
       if (event.button !== 0 || !camera) return;
+      // Only the scene takes part. The button is the one element over the canvas, and a
+      // click on it bubbles to here — picking a guest up behind it would drag a chair's
+      // occupant out from under a press that was meant to serve dinner.
+      if (!(event.target instanceof HTMLCanvasElement)) return;
       setPointer(event);
       const guest = pickGuest();
       if (!guest) return;
@@ -224,5 +228,18 @@ export function createSeating(scene, seats, level) {
     for (const guest of guests) updateGuest(guest, dt, time);
   }
 
-  return { guests, seats, state, bind, update };
+  // The chairs collapsed into the shape rules.js wants: one array of guest ids per
+  // table, indexed the same way `seat.table` indexes them, empty chairs left out. The
+  // order inside a table cannot matter — no rule cares who is on whose left — so the
+  // chairs are simply walked in seat order. This is the whole bridge between dragging
+  // and scoring: seating knows chairs, rules know tables, this converts.
+  function byTable() {
+    const tables = level.tables.map(() => []); // one array per table, not per chair
+    for (const seat of seats) {
+      if (seat.occupant) tables[seat.table].push(seat.occupant.id);
+    }
+    return tables;
+  }
+
+  return { guests, seats, state, bind, update, byTable };
 }

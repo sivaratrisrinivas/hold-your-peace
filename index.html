@@ -8,7 +8,11 @@
   </head>
   <body>
     <canvas id="game"></canvas>
-    <div id="hud"><span id="seated"></span></div>
+    <div id="hud">
+      <span id="seated"></span>
+      <button id="serve" type="button" disabled>Serve dinner</button>
+    </div>
+    <div id="score" role="status" aria-live="polite" hidden></div>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

@@ -4,6 +4,7 @@ import manifest from "../opengame.json";
 import level1 from "./data/levels/01.json";
 import { buildHall } from "./scene/hall.js";
 import { createSeating } from "./game/seating.js";
+import { evaluate, peaceScore } from "./game/rules.js";
 
 // The platform handshake. Outside OpenGame this resolves straight away with a local
 // mock, so `npm run dev` works with no account. Passing the manifest lets the mock's
@@ -76,15 +77,42 @@ seating.bind(camera);
 
 const state = { paused: false };
 
-// Today's one readout: how many guests are seated. The Serve dinner button that will
-// gate on this is a later day's work; until then this is how the day's "4 guests seated"
-// is checked at a glance.
+// Seating state, in one place: how many guests are down, and whether dinner may be
+// served. Serve is gated on a full seating, which is also what the level check assumes
+// when it searches for a seating that works.
+//
+// The score is cleared the moment a guest moves again, so a number on screen always
+// describes the chairs that are on screen right now rather than a seating the player
+// has since undone.
 const counter = document.querySelector("#seated");
+const serveButton = document.querySelector("#serve");
+const score = document.querySelector("#score");
+
 function showSeated() {
-  counter.textContent = `Seated ${seating.state.seatedCount} / ${seating.guests.length}`;
+  const seated = seating.state.seatedCount;
+  counter.textContent = `Seated ${seated} / ${seating.guests.length}`;
+  serveButton.disabled = seated !== seating.guests.length;
+  score.hidden = true;
 }
 seating.state.onChange = showSeated;
 showSeated();
+
+// Serve dinner: score the seating against the level's rules and put the peace score up.
+// This is the whole loop closed — drag, drop, serve, score. There is no playout yet:
+// tables do not react one at a time, no one shouts, and the why-lines are not placed
+// over the table. Those are the next day's work; today a number on screen is the bar.
+serveButton.addEventListener("click", () => {
+  const results = evaluate(level.rules, seating.byTable());
+  const rings = peaceScore(results);
+  const broken = results.reduce((count, table) => count + table.broken.length, 0);
+
+  // Rings, then the count they came from. Two rings with "1 rule broken" under it is
+  // enough to see the scoring is real before the reactions that will explain it exist.
+  score.innerHTML = "";
+  score.append(`Peace ${"●".repeat(rings)}${"○".repeat(3 - rings)} — `);
+  score.append(broken === 0 ? "no rules broken" : `${broken} rule${broken === 1 ? "" : "s"} broken`);
+  score.hidden = false;
+});
 
 // The page pauses the game when its tab is hidden or its own menu is open.
 og.onPause((paused) => { state.paused = paused; });
