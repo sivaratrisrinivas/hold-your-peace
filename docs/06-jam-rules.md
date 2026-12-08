@@ -37,6 +37,9 @@ Creativity · Depth · Fun (first minute + an hour later) · Performance (fast l
   > Every voice and sound is made with ElevenLabs. Till dessert do us part.
 - [ ] Thumbnail: the warm hall from above, one table mid-fight (plate in the air), title in a calm serif.
 - [ ] 4–6 screenshots from the real build: title card · hovering a guest with subtitle · notebook filling up · a table fight · peace score · a wedding photo.
+- [ ] **Demo video, 60–90 s**, one take, main flow once, with a webcam overlay. The only part of the demo still there at judging.
+- [ ] **GitHub README** with the one-liner, a hero screenshot, tech badges, the architecture diagram and install steps — plus the same architecture diagram in the submission.
+- [ ] Pitch ready and rehearsed: the game in two sentences, one slide, and answers to "what's the trickiest bit?" and "can we see the source and dev history?"
 - [ ] Post on X with #opengamejam.
 
 ## After the jam
