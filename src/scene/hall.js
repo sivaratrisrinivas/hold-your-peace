@@ -20,6 +20,11 @@ const TABLES = [
   { x: 4.3, z: -1.4 },
 ];
 
+// How close the pointer's floor point must come to a chair for a drop to land on it.
+// Halfway between the table's edge and a chair's centre, plus about a body's width, so
+// a drop aimed at a chair counts without a neighbouring chair's reach stealing it.
+export const TABLE_DROP_RADIUS = (TABLE.radius + SEAT.orbit) / 2 + 0.42;
+
 const COLORS = {
   floor: 0xb08055,
   wall: 0xd8bd9c,
@@ -75,7 +80,9 @@ export function buildHall(scene) {
     hall.add(wall);
   }
 
-  for (const table of TABLES) {
+  const seats = [];
+
+  for (const [tableIndex, table] of TABLES.entries()) {
     const cloth = new THREE.Mesh(geometry.tableCloth, materials.cloth);
     cloth.position.set(table.x, TABLE.height / 2, table.z);
     cloth.castShadow = true;
@@ -88,7 +95,7 @@ export function buildHall(scene) {
     top.receiveShadow = true;
     hall.add(top);
 
-    for (const angle of SEAT.angles) {
+    for (const [seatIndex, angle] of SEAT.angles.entries()) {
       const chair = new THREE.Group();
       chair.position.set(table.x + Math.cos(angle) * SEAT.orbit, 0, table.z + Math.sin(angle) * SEAT.orbit);
       // Turn the chair to face its table. A y-rotation of `a` sends the chair's local
@@ -108,7 +115,23 @@ export function buildHall(scene) {
         part.receiveShadow = true;
         chair.add(part);
       }
+
       hall.add(chair);
+      // A chair a guest can be dropped on. Seats are matched by distance from the
+      // pointer's floor point rather than by raycast, which is what the seating code
+      // uses: a thin backrest is a hard thing to hit exactly, and a drop should land on
+      // the chair the player aimed at, not on the sliver of wood under the cursor.
+      seats.push({
+        id: `t${tableIndex + 1}s${seatIndex + 1}`,
+        table: tableIndex,
+        index: seatIndex,
+        x: chair.position.x,
+        z: chair.position.z,
+        // The direction from the table to this chair: the way a seated guest has its
+        // back turned, so it faces the table.
+        facing: new THREE.Vector3(Math.cos(angle), 0, Math.sin(angle)),
+        occupant: null,
+      });
     }
   }
 
@@ -175,6 +198,7 @@ export function buildHall(scene) {
   return {
     center: new THREE.Vector3(0, 1.1, TABLES[0].z - 0.9),
     radius: reach * 1.22,
+    seats,
   };
 }
 

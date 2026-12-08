@@ -1,2 +1,8 @@
 html, body { margin: 0; height: 100%; background: #0a0a0b; color: #f7f7f8; font: 500 15px/1.4 system-ui, sans-serif; overflow: hidden; }
 canvas { display: block; width: 100vw; height: 100vh; }
+
+/* A day-2 readout only: how many guests are seated, so "4 guests can be seated" is
+   checkable at a glance. Replaced by the notebook and the Serve button later. */
+#hud { position: fixed; left: 12px; bottom: 10px; font: 600 13px/1 system-ui, sans-serif;
+  color: #fff6e8; background: rgba(24, 14, 8, .55); padding: 7px 11px; border-radius: 999px;
+  pointer-events: none; }

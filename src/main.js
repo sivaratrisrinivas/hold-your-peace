@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { og } from "@opengamehq/sdk";
 import manifest from "../opengame.json";
 import { buildHall } from "./scene/hall.js";
+import { createSeating } from "./game/seating.js";
 
 // The platform handshake. Outside OpenGame this resolves straight away with a local
 // mock, so `npm run dev` works with no account. Passing the manifest lets the mock's
@@ -27,6 +28,7 @@ scene.fog = new THREE.Fog(0x2a1c14, 26, 60);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 
 const hall = buildHall(scene);
+const seating = createSeating(scene, hall.seats);
 
 // The camera is fixed: it never moves or turns during play, which keeps dragging simple
 // because a point under the mouse maps to the same spot on the floor every frame.
@@ -57,7 +59,20 @@ addEventListener("resize", resize);
 placeCamera();
 resize();
 
+// Input is bound only now, because picking needs the camera that placeCamera just set.
+seating.bind(camera);
+
 const state = { paused: false };
+
+// Today's one readout: how many guests are seated. The Serve dinner button that will
+// gate on this is a later day's work; until then this is how the day's "4 guests seated"
+// is checked at a glance.
+const counter = document.querySelector("#seated");
+function showSeated() {
+  counter.textContent = `Seated ${seating.state.seatedCount} / ${seating.guests.length}`;
+}
+seating.state.onChange = showSeated;
+showSeated();
 
 // The page pauses the game when its tab is hidden or its own menu is open.
 og.onPause((paused) => { state.paused = paused; });
@@ -74,6 +89,7 @@ let readySent = false;
 
 function frame() {
   timer.update();
+  if (!state.paused) seating.update(timer.getDelta(), timer.getElapsed());
   renderer.render(scene, camera);
 
   // Tell the page the first playable frame is on screen. It measures time to
