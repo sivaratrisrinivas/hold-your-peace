@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { og } from "@opengamehq/sdk";
 import manifest from "../opengame.json";
+import { buildHall } from "./scene/hall.js";
 
 // The platform handshake. Outside OpenGame this resolves straight away with a local
 // mock, so `npm run dev` works with no account. Passing the manifest lets the mock's
@@ -11,29 +12,56 @@ const canvas = document.querySelector("#game");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.shadowMap.enabled = true;
+// PCFShadowMap is three's own default; PCFSoftShadowMap was deprecated in r185.
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a0a0b);
+// A warm haze for a little aerial depth. The camera stands about 17 m from the tables
+// and 32 m from the back wall, so the haze only touches the far half of the room: near
+// fog would darken the wall behind the seating into a band.
+scene.background = new THREE.Color(0x2a1c14);
+scene.fog = new THREE.Fog(0x2a1c14, 26, 60);
 
-const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-camera.position.set(0, 18, 16);
-camera.lookAt(0, 0, 0);
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 
-// Resizing the window must resize the drawing buffer and the camera together, or the
-// picture stretches. Done on day 1 so nothing built later has to think about it.
+const hall = buildHall(scene);
+
+// The camera is fixed: it never moves or turns during play, which keeps dragging simple
+// because a point under the mouse maps to the same spot on the floor every frame.
+//
+// The walls are `|x| = width/2` and `z = -depth/2`, so the hall's open side is at
+// `z = +depth/2`. The camera stands out there and looks back and down into the room at
+// about 39 degrees above the floor — shallow enough to see faces and chairs side-on,
+// which seating decisions are read from, rather than a near-overhead plan view.
+const cameraDirection = new THREE.Vector3(0, -0.63, -0.78).normalize();
+const cameraDistance = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.06;
+
+function placeCamera() {
+  camera.position.copy(hall.center).addScaledVector(cameraDirection, -cameraDistance);
+  camera.lookAt(hall.center);
+}
+
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  // Portrait and very narrow windows shrink the horizontal field of view, so pull back
+  // just far enough to keep the seating framed. A wider window is left alone.
+  const needed = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / camera.aspect;
+  camera.position.copy(hall.center).addScaledVector(cameraDirection, -Math.max(cameraDistance, needed * 1.04));
+  camera.lookAt(hall.center);
 }
 addEventListener("resize", resize);
+placeCamera();
 resize();
 
 const state = { paused: false };
 
 // The page pauses the game when its tab is hidden or its own menu is open.
 og.onPause((paused) => { state.paused = paused; });
-// The page's mute button. This starter has no audio; wire it to your mixer.
+// The page's mute button. There is no audio yet; wire it to the mixer when it lands.
 og.audio.onHostMute(() => {});
 
 // Timer rather than Clock, which three.js deprecated in r183. Connecting it to the

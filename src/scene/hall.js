@@ -1,0 +1,210 @@
+import * as THREE from "three";
+
+// The hall: the room every level is seated in. Simple shapes only, built around the
+// origin and measured in metres. `buildHall` returns the centre and radius of a
+// bounding sphere around the seating, which is what the fixed camera frames.
+
+export const HALL = { width: 26, depth: 20, wallHeight: 12 };
+
+const TABLE = { height: 0.74, radius: 1.25 };
+
+// Four chairs a table, set at the diagonals so none of them hides behind the table
+// from the fixed camera. `orbit` is how far a chair centre sits from its table's centre.
+const SEAT = {
+  orbit: 1.72,
+  angles: [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4],
+};
+
+const TABLES = [
+  { x: -4.3, z: -1.4 },
+  { x: 4.3, z: -1.4 },
+];
+
+const COLORS = {
+  floor: 0xb08055,
+  wall: 0xd8bd9c,
+  cloth: 0xf7f1e6,
+  wood: 0x8f6039,
+  seat: 0xe2cba6,
+  warmBulb: 0xffd9a0,
+  marigold: 0xf5a623,
+};
+
+export function buildHall(scene) {
+  const hall = new THREE.Group();
+  scene.add(hall);
+
+  // The docs ask for reused geometries and materials, so each one is made once here
+  // and shared by every mesh that needs it.
+  const materials = {
+    floor: new THREE.MeshStandardMaterial({ color: COLORS.floor, roughness: 0.85 }),
+    wall: new THREE.MeshStandardMaterial({ color: COLORS.wall, roughness: 0.95 }),
+    // Double-sided so the open-ended tablecloth reads from inside as well as outside.
+    cloth: new THREE.MeshStandardMaterial({ color: COLORS.cloth, roughness: 0.9, side: THREE.DoubleSide }),
+    wood: new THREE.MeshStandardMaterial({ color: COLORS.wood, roughness: 0.7 }),
+    seat: new THREE.MeshStandardMaterial({ color: COLORS.seat, roughness: 0.85 }),
+  };
+
+  const geometry = {
+    floor: new THREE.PlaneGeometry(HALL.width, HALL.depth),
+    backWall: new THREE.BoxGeometry(HALL.width + 1, HALL.wallHeight, 0.4),
+    sideWall: new THREE.BoxGeometry(0.4, HALL.wallHeight, HALL.depth),
+    tableTop: new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, 0.08, 40),
+    tableCloth: new THREE.CylinderGeometry(TABLE.radius, TABLE.radius * 0.9, TABLE.height, 40, 1, true),
+    chairSeat: new THREE.CylinderGeometry(0.27, 0.27, 0.07, 20),
+    chairBack: new THREE.BoxGeometry(0.56, 0.52, 0.08),
+    chairLeg: new THREE.CylinderGeometry(0.055, 0.16, 0.44, 12),
+    bulb: new THREE.SphereGeometry(0.055, 8, 6),
+  };
+
+  const floor = new THREE.Mesh(geometry.floor, materials.floor);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  hall.add(floor);
+
+  const backWall = new THREE.Mesh(geometry.backWall, materials.wall);
+  backWall.position.set(0, HALL.wallHeight / 2, -HALL.depth / 2 - 0.2);
+  backWall.receiveShadow = true;
+  hall.add(backWall);
+
+  // Only the back and two side walls: the camera looks in from the open fourth side.
+  for (const side of [-1, 1]) {
+    const wall = new THREE.Mesh(geometry.sideWall, materials.wall);
+    wall.position.set(side * (HALL.width / 2 + 0.2), HALL.wallHeight / 2, 0);
+    wall.receiveShadow = true;
+    hall.add(wall);
+  }
+
+  for (const table of TABLES) {
+    const cloth = new THREE.Mesh(geometry.tableCloth, materials.cloth);
+    cloth.position.set(table.x, TABLE.height / 2, table.z);
+    cloth.castShadow = true;
+    cloth.receiveShadow = true;
+    hall.add(cloth);
+
+    const top = new THREE.Mesh(geometry.tableTop, materials.cloth);
+    top.position.set(table.x, TABLE.height, table.z);
+    top.castShadow = true;
+    top.receiveShadow = true;
+    hall.add(top);
+
+    for (const angle of SEAT.angles) {
+      const chair = new THREE.Group();
+      chair.position.set(table.x + Math.cos(angle) * SEAT.orbit, 0, table.z + Math.sin(angle) * SEAT.orbit);
+      // Turn the chair to face its table. A y-rotation of `a` sends the chair's local
+      // +z to (sin a, 0, cos a), so setting it to (90° - angle) points +z away from the
+      // table — which puts the backrest on the far side and the seat opening inward.
+      chair.rotation.y = Math.PI / 2 - angle;
+
+      const seat = new THREE.Mesh(geometry.chairSeat, materials.seat);
+      seat.position.y = 0.46;
+      const back = new THREE.Mesh(geometry.chairBack, materials.wood);
+      back.position.set(0, 0.72, 0.28);
+      const leg = new THREE.Mesh(geometry.chairLeg, materials.wood);
+      leg.position.y = 0.22;
+
+      for (const part of [seat, back, leg]) {
+        part.castShadow = true;
+        part.receiveShadow = true;
+        chair.add(part);
+      }
+      hall.add(chair);
+    }
+  }
+
+  // Two swags of fairy lights and a marigold garland along the back wall. The two
+  // swags run above the tables so the light that hangs on them lands where people sit.
+  const tableRow = TABLES[0].z;
+  const swags = [
+    strand(new THREE.Vector3(-12, 4.1, tableRow), new THREE.Vector3(12, 4.1, tableRow), 26, 0.55),
+    strand(new THREE.Vector3(-12, 4.1, -6.4), new THREE.Vector3(12, 4.1, -6.4), 26, 0.55),
+    strand(new THREE.Vector3(-11, 3.5, -9.2), new THREE.Vector3(11, 3.5, -9.2), 24, 0.3),
+  ];
+  addBulbs(hall, geometry.bulb, swags[0], COLORS.warmBulb, 1.9);
+  addBulbs(hall, geometry.bulb, swags[1], COLORS.warmBulb, 1.9);
+  addBulbs(hall, geometry.bulb, swags[2], COLORS.marigold, 1.7);
+
+  // Lighting rig, counted once so the number of real lights never changes at runtime:
+  //   1 hemisphere   — soft warm fill from above, casts nothing
+  //   1 directional  — the key, and the only shadow caster in the game
+  //   1 directional  — a weak fill from the other side, no shadow
+  //   2 point lights — one hung over each table, a fixed set, never added or switched off
+  //
+  // The fill is what stops a wall failing to read. The key comes from the right, so on
+  // its own it lights the left wall and leaves the right one at a grazing angle, crushed
+  // toward black; the fill crosses from the left and lifts it back to visible.
+  hall.add(new THREE.HemisphereLight(0xffe0b8, 0x59392a, 0.5));
+
+  const key = new THREE.DirectionalLight(0xfff0d8, 1.45);
+  key.position.set(7, 13, 9);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  // The shadow box only covers the seating rather than the whole hall, which keeps the
+  // shadow texels dense. It never moves and the camera is fixed, so shadow edges cannot
+  // crawl while the player plays — there is nothing here that needs following.
+  const shadowBox = 8.5;
+  key.shadow.camera.left = -shadowBox;
+  key.shadow.camera.right = shadowBox;
+  key.shadow.camera.top = shadowBox;
+  key.shadow.camera.bottom = -shadowBox;
+  key.shadow.camera.near = 1;
+  key.shadow.camera.far = 42;
+  key.shadow.bias = -0.0006;
+  key.shadow.normalBias = 0.03;
+  hall.add(key);
+  hall.add(key.target);
+
+  const fill = new THREE.DirectionalLight(0xffe6c8, 1.15);
+  fill.position.set(-9, 9, 13);
+  hall.add(fill);
+  hall.add(fill.target);
+
+  // One real light per table, hung from the swag above it. An emissive bulb alone lights
+  // nothing, so without these the strings would glow and the tables would stay flat.
+  // The range is sized from the hang height: a light whose range ends around 2.3 times
+  // its height still has useful power at the table top, and it stops well short of the
+  // back wall, so no lamp paints a hotspot on it.
+  for (const table of TABLES) {
+    const lamp = new THREE.PointLight(0xffc98a, 15, 8, 2);
+    lamp.position.set(table.x, 4.2, table.z);
+    hall.add(lamp);
+  }
+
+  // The camera frames this sphere, derived from the layout so it tracks any change here.
+  const reach = Math.abs(TABLES[0].x) + SEAT.orbit + 0.7;
+  return {
+    center: new THREE.Vector3(0, 1.1, TABLES[0].z - 0.9),
+    radius: reach * 1.22,
+  };
+}
+
+// Points along a hung strand: a straight run from a to b that sags in the middle the
+// way a real string does, deepest at the midpoint.
+function strand(from, to, count, sag) {
+  const points = [];
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1);
+    const point = new THREE.Vector3().lerpVectors(from, to, t);
+    point.y -= Math.sin(Math.PI * t) * sag;
+    points.push(point);
+  }
+  return points;
+}
+
+function addBulbs(parent, geometry, points, color, glow) {
+  const material = new THREE.MeshStandardMaterial({
+    color,
+    emissive: color,
+    emissiveIntensity: glow,
+    roughness: 0.4,
+  });
+  const bulbs = new THREE.InstancedMesh(geometry, material, points.length);
+  const matrix = new THREE.Matrix4();
+  points.forEach((point, index) => {
+    bulbs.setMatrixAt(index, matrix.makeTranslation(point.x, point.y, point.z));
+  });
+  bulbs.instanceMatrix.needsUpdate = true;
+  bulbs.castShadow = false;
+  parent.add(bulbs);
+  return bulbs;
+}
