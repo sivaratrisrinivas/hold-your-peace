@@ -24,3 +24,36 @@ canvas { display: block; width: 100vw; height: 100vh; }
   background: rgba(24, 14, 8, .72); padding: 12px 20px; border-radius: 14px;
   pointer-events: none; white-space: nowrap; }
 #score[hidden] { display: none; }
+
+/* The overheard line. Sits above the bottom strip so it clears the button, and is wide
+   enough that a 12-word sentence stays on one line rather than wrapping mid-clause. */
+#subtitle { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%);
+  max-width: min(640px, calc(100vw - 40px)); display: flex; flex-direction: column;
+  gap: 3px; padding: 11px 18px; border-radius: 14px;
+  background: rgba(24, 14, 8, .8); backdrop-filter: blur(6px);
+  pointer-events: none; text-align: center; }
+#subtitle[hidden] { display: none; }
+#subtitle-speaker { font: 700 12px/1 system-ui, sans-serif; letter-spacing: .14em;
+  text-transform: uppercase; color: #e8a0bf; }
+#subtitle-text { font: 500 19px/1.45 Georgia, "Times New Roman", serif; color: #fff6e8; }
+
+/* The notebook: what you have learned so far, down the right edge. It starts empty and
+   stays hidden until the first line is heard, so the first thing the player notices is
+   a blank page waiting to be filled rather than a panel of greyed-out nothing. */
+#notebook { position: fixed; right: 14px; top: 14px; width: 264px; padding: 14px 16px;
+  background: rgba(24, 14, 8, .78); border: 1px solid rgba(255, 246, 232, .14);
+  border-radius: 14px; }
+#notebook h2 { margin: 0 0 10px; font: 700 12px/1 system-ui, sans-serif;
+  letter-spacing: .16em; text-transform: uppercase; color: #ffd6a5; }
+#notebook ol { margin: 0; padding: 0; list-style: none;
+  display: flex; flex-direction: column; gap: 7px; }
+#notebook li { display: flex; align-items: baseline; gap: 7px; font: 500 14px/1.35
+  system-ui, sans-serif; color: #fff6e8; }
+#notebook li .mark { font-size: 14px; color: #e8a0bf; flex: none; }
+/* A rumour from someone who is not reliable, greyed with its provenance, per docs/02. */
+#notebook li.unreliable { color: rgba(255, 246, 232, .5); }
+#notebook li.unreliable .tag { font-size: 11px; font-style: italic;
+  color: rgba(255, 246, 232, .45); }
+#notebook-empty { margin: 0; font: 400 13px/1.4 system-ui, sans-serif;
+  color: rgba(255, 246, 232, .5); font-style: italic; }
+#notebook-empty[hidden] { display: none; }

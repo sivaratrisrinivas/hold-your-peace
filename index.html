@@ -13,6 +13,23 @@
       <button id="serve" type="button" disabled>Serve dinner</button>
     </div>
     <div id="score" role="status" aria-live="polite" hidden></div>
+
+    <!-- The line you just overheard, shown as a subtitle while it plays. It is text as
+         well as sound on purpose: docs/03, subtitles always shown (accessibility, and
+         anyone playing in a noisy room or with the sound down). -->
+    <div id="subtitle" aria-live="polite" hidden>
+      <span id="subtitle-speaker"></span>
+      <span id="subtitle-text"></span>
+    </div>
+
+    <!-- Only what has actually been heard, filled in as it is heard. An empty list is
+         the honest state at the start of a level: you know nothing yet. -->
+    <aside id="notebook" aria-label="Notebook">
+      <h2>Notebook</h2>
+      <ol id="notebook-entries"></ol>
+      <p id="notebook-empty">Hover a guest to overhear them.</p>
+    </aside>
+
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

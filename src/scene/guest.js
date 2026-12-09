@@ -78,13 +78,19 @@ function setExpression(blob, name) {
     const brow = blob.brows[i];
     const bx = side * (0.15 + pose.browAngle * 0.05);
     brow.position.set(bx, 0.19, surfaceZ(bx, 0.19));
-    // rotation.z on one side is mirrored on the other so both brows slope together.
+    // Mirrored by `side`, so one `browAngle` slopes the pair as a pair: a negative angle
+    // lifts both inner ends into the "\_/" of a pleased face, a positive one drops them
+    // into the "/\" of a glare. The same angle on both bars unmirrored would lift one
+    // inner end and lower the other, which reads as nothing at all.
     brow.rotation.z = side * pose.browAngle;
   }
 
-  // The mouth's arc points up (smile) by default, so flipping it 180° about x is a frown.
+  // The mouth's arc points up (a hump) by default, so 180° about x flips it into the cup
+  // that reads as a smile. Measured, not assumed: a half-torus of arc PI has its midpoint
+  // at y=+0.19 and its ends at y=0, which is a frown as drawn. `mouthArc` is positive for
+  // a warm mouth and negative for a sour one, so positive is the half that needs flipping.
   const my = -0.14 + pose.mouthArc;
-  blob.mouth.rotation.x = pose.mouthArc < 0 ? Math.PI : 0;
+  blob.mouth.rotation.x = pose.mouthArc > 0 ? Math.PI : 0;
   blob.mouth.position.set(0, my, surfaceZ(0, my));
   blob.mouth.scale.set(1, pose.mouthScaleY, 1);
 }
