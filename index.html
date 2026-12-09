@@ -14,6 +14,11 @@
     </div>
     <div id="score" role="status" aria-live="polite" hidden></div>
 
+    <!-- The why-line layer: one absolutely-positioned card per unhappy table, projected
+         from the table's place in the world onto the screen. It carries no pointer events
+         so that a line floating over a table never blocks dragging a guest under it. -->
+    <div id="overlay" aria-live="polite"></div>
+
     <!-- The line you just overheard, shown as a subtitle while it plays. It is text as
          well as sound on purpose: docs/03, subtitles always shown (accessibility, and
          anyone playing in a noisy room or with the sound down). -->

@@ -25,6 +25,35 @@ canvas { display: block; width: 100vw; height: 100vh; }
   pointer-events: none; white-space: nowrap; }
 #score[hidden] { display: none; }
 
+/* The why-line layer. Fixed and full-screen so the child cards can be positioned in plain
+   screen pixels by the playout's projection, and transparent to the pointer so a card
+   floating over a table never steals a drag from the guest under it. */
+#overlay { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+
+/* One why-line, over the table it explains. Anchored by its bottom centre so the text
+   grows upward and sideways from the table rather than down over the guests. The transform
+   is what makes that anchor the centre despite `left`/`top` being the card's corner. */
+.why { position: absolute; transform: translate(-50%, -100%); max-width: 300px;
+  padding: 8px 13px; border-radius: 11px; text-align: center;
+  font: 500 15px/1.35 Georgia, "Times New Roman", serif; color: #fff6e8;
+  background: rgba(24, 14, 8, .84); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 246, 232, .18);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+  animation: why-in .28s ease-out both; }
+/* The mood is a second signal beside the words: a table that broke a rule gets the warm
+   red edge, so which lines are bad news is legible before any of them is read. */
+.why-angry { border-color: rgba(242, 95, 92, .75); }
+.why-happy { border-color: rgba(143, 214, 148, .7); }
+
+@keyframes why-in {
+  from { opacity: 0; transform: translate(-50%, -85%); }
+  to { opacity: 1; transform: translate(-50%, -100%); }
+}
+/* Motion off: the line still appears and sits in the same place, it just does not rise. */
+@media (prefers-reduced-motion: reduce) {
+  .why { animation: none; }
+}
+
 /* The overheard line. Sits above the bottom strip so it clears the button, and is wide
    enough that a 12-word sentence stays on one line rather than wrapping mid-clause. */
 #subtitle { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%);

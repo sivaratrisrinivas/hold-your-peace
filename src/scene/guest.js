@@ -289,6 +289,30 @@ export function walkGuest(blob, position, duration = 0.45, onDone) {
   moveTo(blob, position, duration, easeOutQuad, onDone);
 }
 
+// A guest puffing up: a quick swell and a slower settle, run through the same squash
+// machinery a pick-up uses. docs/02 asks for a puff on a fight, and squash is the only
+// deformation this body has — there is no skeleton to inflate. The swell is deliberately
+// centred on 1 rather than ending away from it, so a guest that puffs mid-fight is not
+// left permanently fat when the dinner ends.
+export function puffGuest(blob) {
+  runSquash(blob, [
+    { to: 1.28, duration: 0.14 },
+    { to: 0.92, duration: 0.12 },
+    { to: 1, duration: 0.4, ease: easeOutBack },
+  ]);
+}
+
+// A quiet shake, for a table that is unhappy without anybody shouting about it: a split
+// couple or a child away from a parent. Small and fast, and it returns to rest, so a
+// guest that keeps it up for the whole dinner does not drift out of its chair.
+export function wobbleGuest(blob) {
+  runSquash(blob, [
+    { to: 0.9, duration: 0.09 },
+    { to: 1.07, duration: 0.1 },
+    { to: 1, duration: 0.24, ease: easeOutBack },
+  ]);
+}
+
 // Turning on the spot, the rotation half of moving somewhere. The shortest way round
 // is used, so a guest never spins the long way through 350 degrees to face its table.
 export function spinGuest(blob, yaw, duration = 0.3) {

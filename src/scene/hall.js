@@ -38,6 +38,11 @@ const COLORS = {
   seat: 0xe2cba6,
   warmBulb: 0xffd9a0,
   marigold: 0xf5a623,
+  // The floor ring under a table at dinner: green means this table is fine, red means a
+  // rule broke here. Colour is never the only signal (see the angry face and the plate),
+  // but it is the one that carries across the whole hall at a glance.
+  ringHappy: 0x8fd694,
+  ringAngry: 0xf25f5c,
 };
 
 // One row of tables, centred on the hall's centre line and all at the same depth. The
@@ -73,6 +78,22 @@ export function buildHall(scene, levelTables) {
     cloth: new THREE.MeshStandardMaterial({ color: COLORS.cloth, roughness: 0.9, side: THREE.DoubleSide }),
     wood: new THREE.MeshStandardMaterial({ color: COLORS.wood, roughness: 0.7 }),
     seat: new THREE.MeshStandardMaterial({ color: COLORS.seat, roughness: 0.85 }),
+    // The floor ring that says which table is speaking, and whether it is happy. One
+    // material per mood rather than per table: the ring's colour is its whole message, so
+    // four tables sharing two materials is right, and it means flipping a table's mood
+    // swaps a reference instead of allocating.
+    //
+    // Unlit (MeshBasicMaterial) on purpose: a lamp-lit ring would come out dimmer at the
+    // hall's ends than in the middle, and a signal that fades toward the walls reads as a
+    // bug. Semi-transparent with depthWrite off, so it glows over the floorboards instead
+    // of z-fighting with them. Showing and hiding is `visible`, not opacity, so the two
+    // materials are made once and never written to during play.
+    ringHappy: new THREE.MeshBasicMaterial({
+      color: COLORS.ringHappy, transparent: true, opacity: 0.62, depthWrite: false,
+    }),
+    ringAngry: new THREE.MeshBasicMaterial({
+      color: COLORS.ringAngry, transparent: true, opacity: 0.72, depthWrite: false,
+    }),
   };
 
   const geometry = {
@@ -85,6 +106,9 @@ export function buildHall(scene, levelTables) {
     chairBack: new THREE.BoxGeometry(0.56, 0.52, 0.08),
     chairLeg: new THREE.CylinderGeometry(0.055, 0.16, 0.44, 12),
     bulb: new THREE.SphereGeometry(0.055, 8, 6),
+    // A flat ring for the floor under a table, wide enough to sit outside the chairs that
+    // orbit it, so the table it marks is not half-hidden by its own diners.
+    tableRing: new THREE.RingGeometry(TABLE.radius + 0.1, TABLE.radius + 0.9, 48),
   };
 
   const floor = new THREE.Mesh(geometry.floor, materials.floor);
@@ -106,6 +130,17 @@ export function buildHall(scene, levelTables) {
   }
 
   const seats = [];
+
+  // One floor ring per table, sitting just above the floor so it does not z-fight with it,
+  // and flat (rotated to lie on the ground) rather than standing up like a hoop.
+  const rings = tables.map((table) => {
+    const ring = new THREE.Mesh(geometry.tableRing, materials.ringHappy);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(table.x, 0.012, table.z);
+    ring.visible = false;
+    hall.add(ring);
+    return ring;
+  });
 
   for (const table of tables) {
     const cloth = new THREE.Mesh(geometry.tableCloth, materials.cloth);
@@ -228,6 +263,25 @@ export function buildHall(scene, levelTables) {
     center: new THREE.Vector3(0, 1.1, tableRow - 0.9),
     radius: reach * 1.22,
     seats,
+    // Where each table stands, so dinner can mark the one that is speaking and hang a
+    // why-line over it without re-deriving the layout. `tables` is the laid-out list
+    // (with x, z and index), not the raw level list.
+    tables,
+    // Light one table's floor ring. `mood` is "happy" or "angry", or null to put it out.
+    //
+    // Marks accumulate: a table judged unhappy stays red for the rest of the dinner, so
+    // when the peace score appears the hall itself is still showing which tables went
+    // wrong. Clearing every other ring would make the score a fact about the past that
+    // the room no longer corroborates.
+    mark(tableIndex, mood) {
+      const ring = rings[tableIndex];
+      if (!ring) return;
+      ring.visible = Boolean(mood);
+      if (mood) ring.material = mood === "happy" ? materials.ringHappy : materials.ringAngry;
+    },
+    clearMarks() {
+      for (const ring of rings) ring.visible = false;
+    },
   };
 }
 

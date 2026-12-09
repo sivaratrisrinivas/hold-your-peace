@@ -52,6 +52,10 @@ export function createPlayer() {
   // host's opening line is requested as the level loads — before the player has touched
   // anything — and it is the line that explains what to do.
   let held = null;
+  // Effects asked for before the first gesture. A list rather than one slot: they are
+  // fire-and-forget, several could be asked for in the same tick, and dropping all but the
+  // last would silently lose a plate crash.
+  const heldEffects = [];
   // The hall loop. A separate source from the lines, on its own gain, because it runs
   // for the whole level while lines come and go over the top of it — and it is what the
   // duck moves. Stopping it on every line would leave a hole in the room.
@@ -193,6 +197,32 @@ export function createPlayer() {
     source.start();
   }
 
+  // A one-shot effect, played *over* whatever is speaking rather than instead of it.
+  //
+  // Deliberately not a second voice: it goes to `master` directly, so it neither stops the
+  // line in progress nor settles that line's promise (which `play` would, and which would
+  // make a fight line resolve before it had been heard). The crash has to land *under* the
+  // shouting — that is what makes a table fight a fight rather than a conversation.
+  //
+  // Fire and forget: an effect has nobody waiting on it, so a missing file is a warning
+  // from load() and nothing else. Held until unlock for the same reason every other sound
+  // is: before the first gesture there is no context to play it on.
+  async function effect(id) {
+    if (!id) return;
+    if (!unlocked) { heldEffects.push(id); return; }
+    await startEffect(id);
+  }
+
+  async function startEffect(id) {
+    const buffer = await load(id);
+    if (!buffer) return;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    // Under the voices, so a plate smashing never buries the line that is the point.
+    source.connect(master);
+    source.start();
+  }
+
   function unlock() {
     if (unlocked) return;
     graph();
@@ -201,6 +231,7 @@ export function createPlayer() {
     if (context.state === "suspended") context.resume();
     unlocked = true;
     if (ambienceId) startAmbience(ambienceId);
+    for (const id of heldEffects.splice(0)) startEffect(id);
     if (held) {
       const line = held;
       held = null;
@@ -250,6 +281,7 @@ export function createPlayer() {
     unlock,
     play,
     stop,
+    effect,
     setMuted,
     ambience: ambienceOn,
     // Never the same variant twice running, per key.
