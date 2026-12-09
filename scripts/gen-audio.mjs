@@ -67,12 +67,15 @@ for (const line of script.lines) {
   const voiceId = voices[line.voice];
   if (!voiceId) throw new Error(`no voice in audio/voices.json for "${line.voice}" (${line.id})`);
 
-  console.log(`${line.id}: ${line.text}`);
+  console.log(`${line.id}: ${line.telugu ?? line.text}`);
   const res = await post(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
     {
-      text: line.text,
-      model_id: "eleven_multilingual_v2",
+      // The cast speaks Hyderabadi Telugu (docs/01); `text` stays the English the
+      // player reads. eleven_v4 rather than the older multilingual model, whose
+      // language list has no Telugu at all — it would fall back to English delivery.
+      text: line.telugu ?? line.text,
+      model_id: "eleven_v4",
       voice_settings: {
         // A fixed seed keeps two runs of the same line identical, so re-generating
         // after a crash does not hand the player a different take of a line they

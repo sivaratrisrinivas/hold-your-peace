@@ -1,15 +1,16 @@
 {
-  "_comment": "Character id -> ElevenLabs voice id. One voice per character, kept for every level they appear in, so a face never changes its voice between levels. Filled from `curl https://api.elevenlabs.io/v1/voices`. Slots: premade voices cost nothing; `professional` voices count against professional_voice_slots; only `generated` and `cloned` voices spend one of the 3 voice slots.",
-  "host":   "JBFqnCBsd6RMkjVDRZzb",
-  "meena":  "wSMP2ehaozb5I36yi8vg",
-  "lata":   "pFZP5JQG7iQjIQuC4Bku",
-  "ravi":   "br1zliRsMNbP4uNL2sJK",
-  "priya":  "cgSgspJ2msm6clMCkdW9",
+  "_comment": "Character id -> ElevenLabs voice id. One voice per character, kept for every level they appear in, so a face never changes its voice between levels. Filled from `curl https://api.elevenlabs.io/v1/voices`. Slots: premade voices cost nothing; `professional` voices count against professional_voice_slots; only `generated` and `cloned` voices spend one of the 3 voice slots. These are library ids used directly: they are not added to the account, so they cost no slot — the generator just names them in the request. Verified by `curl /v1/voices/<id>` (source of truth, not the shared-library search).",
+  "_comment_recast": "Recast for the Telugu wedding. All five were British/American premade voices; they are now native Telugu, picked so the grudge pair can be told apart by ear rather than by reading a subtitle.",
+  "host":   "ZkN6a6cgdOqImz0vUUT1",
+  "meena":  "YGsJDMcOaeZ1gezelhPG",
+  "lata":   "AqBNQX7ItW5ju3GJKjEX",
+  "ravi":   "XhowXFKPqZpldBtCtzZ9",
+  "priya":  "t1csE7x0GR94Z0Nvb8oa",
   "_cast": {
-    "host":   "George - Warm, Captivating Storyteller: the host setting the scene",
-    "meena":  "Dulari Didi - Gentle Old Aunty Character: Meena Aunty, the grudge-holder, gentle until she is not",
-    "lata":   "Lily - Velvety Actress: the other half of the property case, quieter and sharper",
-    "ravi":   "Prince Jain - Indian Multi-Lingual Voice: fits the setting, warm and unbothered",
-    "priya":  "Jessica - Playful, Bright, Warm: young, light, the easy one to seat"
+    "host":   "Punnamaraju - Telugu Narrator: the host setting the scene. Maturity and broadcast calm, so the framing reads as authority rather than one more guest.",
+    "meena":  "Madhu - Warm, Expressive: Meena Aunty, the grudge-holder. Middle-aged and expressive, so her fight lines have somewhere to travel to.",
+    "lata":   "Rajeswari - Warm: the other half of the property case. A different timbre from Meena (not a gentler version of her), which is what the grudge mechanic needs: in a table fight, a judge must be able to tell who is shouting from the audio alone, with no subtitle to fall back on.",
+    "ravi":   "Karthik - Warm: Ravi, warm and unbothered. Looser and less composed than the two women, which suits a guest who complains about the chair but starts no fights.",
+    "priya":  "Anusha - Friendly: Priya, young, light, the easy one to seat. The youngest of the cast so level 1's four guests read as four people, not four notes."
   }
 }
