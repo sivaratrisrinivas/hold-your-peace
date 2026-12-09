@@ -7,6 +7,7 @@ import { createSeating } from "./game/seating.js";
 import { evaluate, peaceScore } from "./game/rules.js";
 import { createPlayer } from "./audio/player.js";
 import { createGossip } from "./game/gossip.js";
+import { createPlayout } from "./game/playout.js";
 import { characterById } from "./data/cast.js";
 
 // The platform handshake. Outside OpenGame this resolves straight away with a local
@@ -154,95 +155,91 @@ const counter = document.querySelector("#seated");
 const serveButton = document.querySelector("#serve");
 const score = document.querySelector("#score");
 
+// Dinner. The reactions, the floor rings, the why-lines over unhappy tables and the beat
+// between tables all live in playout.js; this file owns only what is on the page.
+//
+// The overlay is the one piece of the DOM the playout talks to, and it is a four-method
+// interface rather than a reference to the element: the playout says what to show and where
+// in the world it belongs, and this decides how that becomes a div. Keeping the DOM behind
+// that seam is what lets the playout be tested with no document.
+const overlayElement = document.querySelector("#overlay");
+const overlay = {
+  add({ text, mood }) {
+    const element = document.createElement("div");
+    element.className = `why why-${mood}`;
+    element.textContent = text;
+    overlayElement.append(element);
+    return element;
+  },
+  move(element, { x, y }) {
+    element.style.display = "";
+    element.style.left = `${x}px`;
+    element.style.top = `${y}px`;
+  },
+  hide(element) {
+    element.style.display = "none";
+  },
+  remove(element) {
+    element.remove();
+  },
+};
+const playout = createPlayout({
+  level, player, hall, guests: seating.guests, overlay, camera,
+});
+
 function showSeated() {
   const seated = seating.state.seatedCount;
   counter.textContent = `Seated ${seated} / ${seating.guests.length}`;
   serveButton.disabled = seated !== seating.guests.length;
+  // The score and the why-lines both describe one particular seating. Moving a guest
+  // after dinner has been served makes them stale — a number with no seating under it —
+  // so they go when the seating does. `playout.clear()` puts the guests' faces back too,
+  // since dinner is what made them cross.
   score.hidden = true;
+  playout.clear();
 }
 seating.state.onChange = showSeated;
 showSeated();
 
-// Serve dinner: score the seating against the level's rules, let every table say
-// something, then put the peace score up.
-//
-// The score is shown *after* the reactions rather than instantly: the point of serving
-// is watching the tables, and a number landing before anyone has spoken would make the
-// reactions decoration. Full playout — tables one at a time with particles and why-lines
-// over them — is day 5; today each table speaks in turn and then the score appears.
-serveButton.disabled = true;
+// A why-line is positioned in screen space, which the window can change under it. The
+// camera is fixed and the tables do not move, so this only has to run when the window
+// changes shape — not every frame.
+addEventListener("resize", () => playout.place());
+
+// Serve dinner: score the seating, watch every table take its turn, then put the peace
+// score up. The score lands *after* the playout, because the point of serving is watching
+// the tables — a number arriving before anyone had spoken would make the reactions
+// decoration. The why-lines stay up over the tables through the score, so the number can
+// be read against the reasons still on screen.
 let serving = false;
 
-// The prefix every clip for this level carries: "l01_meena_fight1" for level 1.
-const CLIP_TAG = `l${String(level.id).padStart(2, "0")}`;
-
-// What each guest at a table should say about it. A happy table gets one voice — four
-// people all complimenting the same chair would be a chorus nobody asked for — while a
-// broken table gets everyone, with the two who are actually in the grudge shouting.
-//
-// Fight clips exist for every guest, but only a `hates` rule puts two of them at each
-// other's throats. Anything else at dinner (a split couple, a child away from a parent)
-// is a grumble rather than a shouting match, so it reads as `annoyed`.
-function reactionsFor(result, guestsAtTable) {
-  if (result.ok) {
-    const one = guestsAtTable[Math.floor(Math.random() * guestsAtTable.length)];
-    return [{ guest: one, kind: "happy" }];
-  }
-  const byGuest = new Map();
-  for (const rule of result.broken) {
-    const mood = rule.type === "hates" ? "fight" : "annoyed";
-    byGuest.set(rule.a, mood);
-    byGuest.set(rule.b, mood);
-  }
-  for (const guest of guestsAtTable) if (!byGuest.has(guest)) byGuest.set(guest, "annoyed");
-  return [...byGuest].map(([guest, kind]) => ({ guest, kind }));
-}
-
-// One table, in turn: its voices, one after another. `player.play` resolves when the
-// line ends, so the next one waits for the last — one line at a time, as docs/03 says,
-// without a timer counting seconds of audio nobody has measured.
-async function reactTable(result, guestsAtTable) {
-  for (const { guest, kind } of reactionsFor(result, guestsAtTable)) {
-    // The picker is keyed by guest and mood, so Meena's two happy lines alternate rather
-    // than one of them becoming her only line for the rest of the level.
-    const line = player.pick(`${guest}:${kind}`, [
-      `${CLIP_TAG}_${guest}_${kind}1`,
-      `${CLIP_TAG}_${guest}_${kind}2`,
-    ]);
-    await player.play(line);
-  }
-  // A beat between tables, so two tables in a row do not run together as one sentence.
-  await new Promise((resolve) => setTimeout(resolve, 400));
-}
-
-serveButton.addEventListener("click", () => {
+serveButton.addEventListener("click", async () => {
   if (serving) return;
   serving = true;
   serveButton.disabled = true;
 
   const tables = seating.byTable();
   const results = evaluate(level.rules, tables);
+  const played = await playout.serve(results, tables);
 
-  (async () => {
-    for (let i = 0; i < results.length; i += 1) {
-      await reactTable(results[i], tables[i]);
-    }
+  serving = false;
+  // Serving again is allowed: dinner is a thing you can watch as often as you like while
+  // you work out which table is unhappy. Without this the button would stay dead after the
+  // first playout and the score could never be re-read against a new seating.
+  serveButton.disabled = false;
 
-    const rings = peaceScore(results);
-    const broken = results.reduce((count, table) => count + table.broken.length, 0);
+  // A dinner the player interrupted by moving a guest comes back null, and gets no score:
+  // the rings and why-lines for that seating have already been cleared, so a number here
+  // would be the only thing on screen still describing chairs that have changed.
+  if (!played) return;
 
-    // Rings, then the count they came from. Two rings with "1 rule broken" under it is
-    // enough to see the scoring is real before the why-lines that explain it exist.
-    score.innerHTML = "";
-    score.append(`Peace ${"●".repeat(rings)}${"○".repeat(3 - rings)} — `);
-    score.append(broken === 0 ? "no rules broken" : `${broken} rule${broken === 1 ? "" : "s"} broken`);
-    score.hidden = false;
-    serving = false;
-    // Serving again is allowed: dinner is a thing you can watch as often as you like
-    // while you work out which table is unhappy. Without this the button would stay dead
-    // after the first playout and the score could never be re-read against a new seating.
-    serveButton.disabled = false;
-  })();
+  const rings = peaceScore(results);
+  const broken = results.reduce((count, table) => count + table.broken.length, 0);
+
+  score.innerHTML = "";
+  score.append(`Peace ${"●".repeat(rings)}${"○".repeat(3 - rings)} — `);
+  score.append(broken === 0 ? "no rules broken" : `${broken} rule${broken === 1 ? "" : "s"} broken`);
+  score.hidden = false;
 });
 
 // The page pauses the game when its tab is hidden or its own menu is open.
