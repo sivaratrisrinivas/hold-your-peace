@@ -1,0 +1,15 @@
+{
+  "_comment": "Character id -> ElevenLabs voice id. One voice per character, kept for every level they appear in, so a face never changes its voice between levels. Filled from `curl https://api.elevenlabs.io/v1/voices`. Slots: premade voices cost nothing; `professional` voices count against professional_voice_slots; only `generated` and `cloned` voices spend one of the 3 voice slots.",
+  "host":   "JBFqnCBsd6RMkjVDRZzb",
+  "meena":  "wSMP2ehaozb5I36yi8vg",
+  "lata":   "pFZP5JQG7iQjIQuC4Bku",
+  "ravi":   "br1zliRsMNbP4uNL2sJK",
+  "priya":  "cgSgspJ2msm6clMCkdW9",
+  "_cast": {
+    "host":   "George - Warm, Captivating Storyteller: the host setting the scene",
+    "meena":  "Dulari Didi - Gentle Old Aunty Character: Meena Aunty, the grudge-holder, gentle until she is not",
+    "lata":   "Lily - Velvety Actress: the other half of the property case, quieter and sharper",
+    "ravi":   "Prince Jain - Indian Multi-Lingual Voice: fits the setting, warm and unbothered",
+    "priya":  "Jessica - Playful, Bright, Warm: young, light, the easy one to seat"
+  }
+}
