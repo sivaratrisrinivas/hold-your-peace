@@ -58,6 +58,18 @@ const voices = existsSync(join(root, "audio", "voices.json"))
   ? JSON.parse(await readFile(join(root, "audio", "voices.json"), "utf8"))
   : {};
 
+// How each line's `style` is performed. eleven_v4 reads square-bracket tags as delivery
+// instructions rather than speaking them, so the style a line was written in is carried
+// by the model instead of implied by punctuation. One place, so a style added to
+// lines.json either has a tag here or fails loudly below rather than being read flat.
+const STYLE_TAGS = {
+  warm: "warmly",
+  whisper: "whispers",
+  pleased: "pleased",
+  annoyed: "annoyed",
+  shout: "shouting",
+};
+
 let made = 0;
 for (const line of script.lines) {
   const file = join(OUT, `${line.id}.mp3`);
@@ -67,14 +79,21 @@ for (const line of script.lines) {
   const voiceId = voices[line.voice];
   if (!voiceId) throw new Error(`no voice in audio/voices.json for "${line.voice}" (${line.id})`);
 
-  console.log(`${line.id}: ${line.telugu ?? line.text}`);
+  // Unknown style throws rather than defaulting to a flat read: a typo in a style name
+  // would otherwise quietly ship a shouted fight line as a calm one, which is the kind
+  // of thing nobody notices until they hear the dinner.
+  const tag = STYLE_TAGS[line.style];
+  if (!tag) throw new Error(`unknown style "${line.style}" on ${line.id}`);
+
+  console.log(`${line.id}: ${line.text}`);
   const res = await post(
     `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`,
     {
-      // The cast speaks Hyderabadi Telugu (docs/01); `text` stays the English the
-      // player reads. eleven_v4 rather than the older multilingual model, whose
-      // language list has no Telugu at all — it would fall back to English delivery.
-      text: line.telugu ?? line.text,
+      // The cast speaks Indian English: the wedding stays Indian, and every word is
+      // intelligible to a judge who does not speak another language. The tag carries the
+      // line's written style into the performance, since the model has no other way to
+      // know a line is a whisper or a shout.
+      text: `[${tag}] ${line.text}`,
       model_id: "eleven_v4",
       voice_settings: {
         // A fixed seed keeps two runs of the same line identical, so re-generating

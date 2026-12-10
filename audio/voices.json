@@ -1,16 +1,16 @@
 {
-  "_comment": "Character id -> ElevenLabs voice id. One voice per character, kept for every level they appear in, so a face never changes its voice between levels. Filled from `curl https://api.elevenlabs.io/v1/voices`. Slots: premade voices cost nothing; `professional` voices count against professional_voice_slots; only `generated` and `cloned` voices spend one of the 3 voice slots. These are library ids used directly: they are not added to the account, so they cost no slot — the generator just names them in the request. Verified by `curl /v1/voices/<id>` (source of truth, not the shared-library search).",
-  "_comment_recast": "Recast for the Telugu wedding. All five were British/American premade voices; they are now native Telugu, picked so the grudge pair can be told apart by ear rather than by reading a subtitle.",
-  "host":   "ZkN6a6cgdOqImz0vUUT1",
-  "meena":  "YGsJDMcOaeZ1gezelhPG",
-  "lata":   "AqBNQX7ItW5ju3GJKjEX",
-  "ravi":   "XhowXFKPqZpldBtCtzZ9",
-  "priya":  "t1csE7x0GR94Z0Nvb8oa",
+  "_comment": "Character id -> ElevenLabs voice id. One voice per character, kept for every level they appear in, so a face never changes its voice between levels. Slots: premade voices cost nothing; `professional` voices count against professional_voice_slots; only `generated` and `cloned` voices spend one of the voice slots. These are library ids used directly: they are not added to the account, so they cost no slot — the generator just names them in the request. Verified by `curl /v1/voices/<id>`.",
+  "_comment_cast": "Indian English library voices (accent en-indian), so the wedding stays Indian while every word a judge hears is intelligible. The cast was picked for documented timbre separation, not individual preference, because in a table fight two guests shout over each other and the audio alone has to say who is fighting.",
+  "host":   "w2VczpnpJO48HDyBg1xV",
+  "meena":  "QCzL5yD6UcwZgNMhRj6G",
+  "lata":   "6qGOfVVD4ECzanh2Fxnk",
+  "ravi":   "eH0983ZXSi0hJkuHbC3i",
+  "priya":  "cAH4YVTUer5jdQZqS1Pr",
   "_cast": {
-    "host":   "Punnamaraju - Telugu Narrator: the host setting the scene. Maturity and broadcast calm, so the framing reads as authority rather than one more guest.",
-    "meena":  "Madhu - Warm, Expressive: Meena Aunty, the grudge-holder. Middle-aged and expressive, so her fight lines have somewhere to travel to.",
-    "lata":   "Rajeswari - Warm: the other half of the property case. A different timbre from Meena (not a gentler version of her), which is what the grudge mechanic needs: in a table fight, a judge must be able to tell who is shouting from the audio alone, with no subtitle to fall back on.",
-    "ravi":   "Karthik - Warm: Ravi, warm and unbothered. Looser and less composed than the two women, which suits a guest who complains about the chair but starts no fights.",
-    "priya":  "Anusha - Friendly: Priya, young, light, the easy one to seat. The youngest of the cast so level 1's four guests read as four people, not four notes."
+    "host":   "Amay - Professional Indian English: the host setting the scene. Deep, polished, strong presence, so the framing reads as authority rather than one more guest — and the level's opening instruction is the one line a judge must not miss.",
+    "meena":  "Jyothi - Warm, Clear Indian English: Meena Aunty, the grudge-holder. Middle-aged and expressive, so her fight lines have somewhere to travel to.",
+    "lata":   "Renu: the other half of the property case. Young against Meena's middle-aged, which is the widest age gap in the cast — the grudge mechanic needs the two of them told apart by ear with no subtitle to fall back on, and age is the most reliable difference the library documents.",
+    "ravi":   "Vishesh - Friendly Indian English: Ravi, warm and unbothered. Relaxed and easy-going, which suits a guest who complains about the chair but starts no fights.",
+    "priya":  "Priya - Friendly, Warm, Crisp, Expressive: Priya, young adult, light, the easy one to seat. The youngest and brightest of the cast so level 1's four guests read as four people, not four notes."
   }
 }
