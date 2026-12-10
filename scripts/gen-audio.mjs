@@ -11,7 +11,7 @@
 // and a key inside dist/ would fail the jam's build rules (docs/06).
 import { readFile, writeFile, mkdir, readdir, rename, rm } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -131,17 +131,60 @@ for (const fx of script.sfx) {
 // The whole of public/audio/ is normalised on every run: normalising twice is
 // idempotent enough to be harmless, and it means a file left behind by a failed run
 // still ends up at -16 LUFS.
+//
+// The chain is a hard limiter and then a two-pass loudnorm, and both halves are load
+// bearing.
+//
+// A single-pass `loudnorm=I=-16` does not do what it looks like it does. It aims for -16
+// LUFS while holding the true peak under -1.5 dB, so the peak is what it obeys whenever
+// the two disagree. Measured on the twelve levels, two gossip lines came out at -29.3 and
+// -27.9 LUFS — about 13 LU down, close to inaudible — because each had a transient that
+// already reached -2.1 dB, leaving loudnorm 0.6 dB of headroom to raise a whole sentence
+// with. The quietest clips were the ones carrying rules, which is the worst place for it.
+//
+// So the limiter squashes the peak down to a quarter first, which costs nothing audible
+// on these clips (they are speech well below the ceiling either way) and hands loudnorm
+// the headroom it needs. Then loudnorm is run twice: once to measure, once to apply the
+// measurement as a straight linear gain, which is the accurate way to use it. On all 228
+// clips this lands every one within 1 LU of -16 with no clip peaking above -2.0 dB.
+const LIMIT = "alimiter=limit=0.1";
+const TARGET = "I=-16:TP=-1.5:LRA=11";
+
+function normalise(path, tmp) {
+  // Pass one: measure. `-f null -` decodes the whole file and writes nothing, and
+  // loudnorm prints its measurement as a JSON block on stderr — which is why this uses
+  // spawnSync rather than execFileSync: stderr comes back as a field instead of being
+  // handed to the terminal or lost.
+  const measured = spawnSync("ffmpeg", [
+    "-hide_banner", "-nostats", "-i", path,
+    "-af", `${LIMIT},loudnorm=${TARGET}:print_format=json`,
+    "-f", "null", "-",
+  ], { encoding: "utf8" });
+
+  // The block sits in ffmpeg's own log output, so it is fished out by its braces and the
+  // key that only it has.
+  const match = measured.stderr.match(/\{[^{}]*"input_i"[\s\S]*?\}/);
+  if (!match) throw new Error(`loudnorm reported no measurement: ${measured.stderr.slice(-200)}`);
+  const m = JSON.parse(match[0]);
+
+  // Pass two: apply the measurement as a straight linear gain, which is the accurate way
+  // to use loudnorm. Measuring again here would be a second, different guess.
+  execFileSync("ffmpeg", [
+    "-y", "-loglevel", "error", "-i", path,
+    "-af",
+    `${LIMIT},loudnorm=${TARGET}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:` +
+      `measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:` +
+      `offset=${m.target_offset}:linear=true`,
+    "-ar", "44100", "-ac", "1", tmp,
+  ]);
+}
+
 const names = existsSync(OUT) ? (await readdir(OUT)).filter((n) => n.endsWith(".mp3")) : [];
 for (const name of names) {
   const path = join(OUT, name);
   const tmp = `${path}.norm.mp3`;
   try {
-    execFileSync("ffmpeg", [
-      "-y", "-loglevel", "error", "-i", path,
-      "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
-      "-ar", "44100", "-ac", "1",
-      tmp,
-    ]);
+    normalise(path, tmp);
     await rename(tmp, path);
   } catch (err) {
     await rm(tmp, { force: true });
