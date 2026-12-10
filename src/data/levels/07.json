@@ -1,0 +1,112 @@
+{
+  "id": 7,
+  "title": "The uncle",
+  "intro": "host_l7_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 }
+  ],
+  "guests": ["mohan", "sunil", "farida", "meena", "lata", "arjun", "priya", "ravi", "kavya", "kiran"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "hates",
+      "a": "sunil",
+      "b": "kiran",
+      "oneWay": false,
+      "why": "Sunil and Kiran fell out over a loan nobody has been repaid."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "mohan",
+      "line": "l07_mohan_1",
+      "text": "Sunil hates everyone at table two. Keep him well away.",
+      "reveals": [{ "type": "hates", "a": "sunil", "b": "kavya" }],
+      "reliable": false
+    },
+    {
+      "speaker": "mohan",
+      "line": "l07_mohan_2",
+      "text": "And Ravi can't stand the sight of that Lata woman.",
+      "reveals": [{ "type": "hates", "a": "ravi", "b": "lata" }],
+      "reliable": false
+    },
+    {
+      "speaker": "farida",
+      "line": "l07_farida_1",
+      "text": "Mohan tells that story at every wedding. Ignore him.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l07_sunil_1",
+      "text": "Mohan says that every time. I'm fine anywhere but Kiran's table.",
+      "reveals": [{ "type": "hates", "a": "sunil", "b": "kiran" }],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l07_kavya_1",
+      "text": "Kiran borrowed money from Sunil and never paid it back.",
+      "reveals": [{ "type": "hates", "a": "sunil", "b": "kiran" }],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l07_meena_1",
+      "text": "If Lata sits with me, I'm leaving.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l07_arjun_1",
+      "text": "Don't you dare split me from Priya.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l07_ravi_1",
+      "text": "Lata? I've no problem with Lata at all.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l07_kiran_1",
+      "text": "Ask Sunil about the money. Go on, ask him.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l07_lata_1",
+      "text": "The uncle has been talking again, hasn't he.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l07_priya_1",
+      "text": "Half of what he says never happened.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

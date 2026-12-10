@@ -1,0 +1,91 @@
+{
+  "id": 5,
+  "title": "One-way street",
+  "intro": "host_l5_intro",
+  "tables": [
+    { "id": "t1", "seats": 3 },
+    { "id": "t2", "seats": 3 },
+    { "id": "t3", "seats": 3 }
+  ],
+  "guests": ["meena", "lata", "arjun", "priya", "ravi", "kavya", "kiran", "dev"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": true,
+      "why": "Meena has not forgiven Lata over the property case — and Lata thinks they are fine."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": true,
+      "why": "Kiran keeps a list. Dev is on it, and has no idea."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "meena",
+      "line": "l05_meena_1",
+      "text": "Put me anywhere. Just not with Lata.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l05_lata_1",
+      "text": "Meena and I get on well enough these days.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l05_kiran_1",
+      "text": "Keep me off Dev's table. That's all I'm asking.",
+      "reveals": [{ "type": "hates", "a": "kiran", "b": "dev" }],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l05_dev_1",
+      "text": "Kiran and I are perfectly civil. Honestly.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l05_arjun_1",
+      "text": "Don't split me from Priya and I'll behave.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l05_priya_1",
+      "text": "Three tables and not one of them safe.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l05_ravi_1",
+      "text": "Nobody tells me anything at these things.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l05_kavya_1",
+      "text": "Notice how only one of them is upset. That's the trick.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

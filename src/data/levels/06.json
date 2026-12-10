@@ -1,0 +1,112 @@
+{
+  "id": 6,
+  "title": "Bigger hall",
+  "intro": "host_l6_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 }
+  ],
+  "guests": ["meena", "lata", "arjun", "priya", "ravi", "kavya", "kiran", "dev", "mohan", "sunil"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "hates",
+      "a": "ravi",
+      "b": "kiran",
+      "oneWay": false,
+      "why": "Ravi and Kiran broke up in Goa, and neither will say whose fault it was."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": false,
+      "why": "Kiran has been telling everyone what Dev did at the engagement."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "meena",
+      "line": "l06_meena_1",
+      "text": "If Lata sits with me, I'm leaving.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l06_ravi_1",
+      "text": "Kiran and I are not sitting at the same table. Ever.",
+      "reveals": [{ "type": "hates", "a": "ravi", "b": "kiran" }],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l06_kiran_1",
+      "text": "Keep me away from Dev. He knows why.",
+      "reveals": [{ "type": "hates", "a": "kiran", "b": "dev" }],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l06_arjun_1",
+      "text": "Don't you dare split me from Priya.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l06_lata_1",
+      "text": "Three tables and two of them already ruined.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l06_dev_1",
+      "text": "I've done nothing to Kiran. Nothing at all.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l06_priya_1",
+      "text": "This hall is far too big for this family.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l06_kavya_1",
+      "text": "Two separate arguments, and one couple in the middle of both.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "mohan",
+      "line": "l06_mohan_1",
+      "text": "At my wedding we simply sat where we were told.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l06_sunil_1",
+      "text": "Ask me again after the speeches. I'll have opinions then.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

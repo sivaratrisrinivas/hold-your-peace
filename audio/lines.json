@@ -178,6 +178,4776 @@
       "voice": "priya",
       "text": "You take that back.",
       "style": "shout"
+    },
+    {
+      "id": "host_l2_intro",
+      "voice": "host",
+      "text": "Six guests, two tables, and one couple who must not be separated.",
+      "style": "warm"
+    },
+    {
+      "id": "l02_arjun_1",
+      "voice": "arjun",
+      "text": "Don't you dare split me from Priya.",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_priya_1",
+      "voice": "priya",
+      "text": "Arjun and I are glued together tonight.",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_meena_1",
+      "voice": "meena",
+      "text": "If Lata sits with me, I'm leaving.",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_lata_1",
+      "voice": "lata",
+      "text": "Meena is still counting the money from that case.",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_ravi_1",
+      "voice": "ravi",
+      "text": "Six of us and two tables. How hard can this be?",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_kavya_1",
+      "voice": "kavya",
+      "text": "Watch them all scatter the moment you point at a chair.",
+      "style": "whisper"
+    },
+    {
+      "id": "l02_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l02_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l02_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l02_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l02_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l02_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l02_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l02_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l02_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l3_intro",
+      "voice": "host",
+      "text": "Kavya has been talking all evening. Listen carefully to who she names.",
+      "style": "warm"
+    },
+    {
+      "id": "l03_kavya_1",
+      "voice": "kavya",
+      "text": "Ravi and Kiran broke up in Goa. Don't put them together.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_kavya_2",
+      "voice": "kavya",
+      "text": "Priya and Arjun are the only happy ones in this hall.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_ravi_1",
+      "voice": "ravi",
+      "text": "Kiran is coming? Nobody warned me.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_kiran_1",
+      "voice": "kiran",
+      "text": "I would rather not discuss Goa tonight.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_arjun_1",
+      "voice": "arjun",
+      "text": "Don't split me from Priya and we'll get along fine.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_priya_1",
+      "voice": "priya",
+      "text": "Kavya has already told me everything, twice.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_meena_1",
+      "voice": "meena",
+      "text": "Kavya told me about you two as well.",
+      "style": "whisper"
+    },
+    {
+      "id": "l03_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l03_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l03_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l03_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l03_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l03_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l03_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l03_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l03_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l4_intro",
+      "voice": "host",
+      "text": "There's a small boy at this wedding. Seat him near his mother.",
+      "style": "warm"
+    },
+    {
+      "id": "l04_diya_1",
+      "voice": "diya",
+      "text": "Ayaan will not sit still unless he's at my table.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_ayaan_1",
+      "voice": "ayaan",
+      "text": "I want to sit with Amma. Now.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_arjun_1",
+      "voice": "arjun",
+      "text": "Don't you dare split me from Priya.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_meena_1",
+      "voice": "meena",
+      "text": "If Lata sits with me, I'm leaving.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_lata_1",
+      "voice": "lata",
+      "text": "Meena has been like this since the case.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_ravi_1",
+      "voice": "ravi",
+      "text": "Eight of us and one small boy. Good luck.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_kavya_1",
+      "voice": "kavya",
+      "text": "The boy is fine. He just wants his mother nearby.",
+      "style": "whisper"
+    },
+    {
+      "id": "l04_ayaan_happy1",
+      "voice": "ayaan",
+      "text": "I like this chair!",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_ayaan_happy2",
+      "voice": "ayaan",
+      "text": "Amma, look, I'm here!",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_ayaan_annoyed1",
+      "voice": "ayaan",
+      "text": "I don't want to sit here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_ayaan_annoyed2",
+      "voice": "ayaan",
+      "text": "This is boring.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_ayaan_fight1",
+      "voice": "ayaan",
+      "text": "No! I don't want to!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_ayaan_fight2",
+      "voice": "ayaan",
+      "text": "Amma! Ammaaa!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_diya_happy1",
+      "voice": "diya",
+      "text": "Thank you. This is perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_diya_happy2",
+      "voice": "diya",
+      "text": "Ayaan will settle here.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_diya_annoyed1",
+      "voice": "diya",
+      "text": "This is going to be difficult.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_diya_annoyed2",
+      "voice": "diya",
+      "text": "He won't sit still here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_diya_fight1",
+      "voice": "diya",
+      "text": "Not in front of the child, please.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_diya_fight2",
+      "voice": "diya",
+      "text": "I have had a very long day.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l04_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l04_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l04_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l04_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l5_intro",
+      "voice": "host",
+      "text": "Three tables tonight. Not every grudge runs both ways.",
+      "style": "warm"
+    },
+    {
+      "id": "l05_meena_1",
+      "voice": "meena",
+      "text": "Put me anywhere. Just not with Lata.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_lata_1",
+      "voice": "lata",
+      "text": "Meena and I get on well enough these days.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_kiran_1",
+      "voice": "kiran",
+      "text": "Keep me off Dev's table. That's all I'm asking.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_dev_1",
+      "voice": "dev",
+      "text": "Kiran and I are perfectly civil. Honestly.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_arjun_1",
+      "voice": "arjun",
+      "text": "Don't split me from Priya and I'll behave.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_priya_1",
+      "voice": "priya",
+      "text": "Three tables and not one of them safe.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_ravi_1",
+      "voice": "ravi",
+      "text": "Nobody tells me anything at these things.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_kavya_1",
+      "voice": "kavya",
+      "text": "Notice how only one of them is upset. That's the trick.",
+      "style": "whisper"
+    },
+    {
+      "id": "l05_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l05_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l05_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l05_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l05_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l05_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l05_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l05_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l05_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l05_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l6_intro",
+      "voice": "host",
+      "text": "The hall is larger, and so is the family's temper. Ten guests.",
+      "style": "warm"
+    },
+    {
+      "id": "l06_meena_1",
+      "voice": "meena",
+      "text": "If Lata sits with me, I'm leaving.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_ravi_1",
+      "voice": "ravi",
+      "text": "Kiran and I are not sitting at the same table. Ever.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_kiran_1",
+      "voice": "kiran",
+      "text": "Keep me away from Dev. He knows why.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_arjun_1",
+      "voice": "arjun",
+      "text": "Don't you dare split me from Priya.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_lata_1",
+      "voice": "lata",
+      "text": "Three tables and two of them already ruined.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_dev_1",
+      "voice": "dev",
+      "text": "I've done nothing to Kiran. Nothing at all.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_priya_1",
+      "voice": "priya",
+      "text": "This hall is far too big for this family.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_kavya_1",
+      "voice": "kavya",
+      "text": "Two separate arguments, and one couple in the middle of both.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_mohan_1",
+      "voice": "mohan",
+      "text": "At my wedding we simply sat where we were told.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_sunil_1",
+      "voice": "sunil",
+      "text": "Ask me again after the speeches. I'll have opinions then.",
+      "style": "whisper"
+    },
+    {
+      "id": "l06_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l06_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l06_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l06_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l06_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l06_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l06_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l06_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l06_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l06_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l06_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l7_intro",
+      "voice": "host",
+      "text": "Uncle Mohan has opinions about everyone. Trust him carefully.",
+      "style": "warm"
+    },
+    {
+      "id": "l07_mohan_1",
+      "voice": "mohan",
+      "text": "Sunil hates everyone at table two. Keep him well away.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_mohan_2",
+      "voice": "mohan",
+      "text": "And Ravi can't stand the sight of that Lata woman.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_farida_1",
+      "voice": "farida",
+      "text": "Mohan tells that story at every wedding. Ignore him.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_sunil_1",
+      "voice": "sunil",
+      "text": "Mohan says that every time. I'm fine anywhere but Kiran's table.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_kavya_1",
+      "voice": "kavya",
+      "text": "Kiran borrowed money from Sunil and never paid it back.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_meena_1",
+      "voice": "meena",
+      "text": "If Lata sits with me, I'm leaving.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_arjun_1",
+      "voice": "arjun",
+      "text": "Don't you dare split me from Priya.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_ravi_1",
+      "voice": "ravi",
+      "text": "Lata? I've no problem with Lata at all.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_kiran_1",
+      "voice": "kiran",
+      "text": "Ask Sunil about the money. Go on, ask him.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_lata_1",
+      "voice": "lata",
+      "text": "The uncle has been talking again, hasn't he.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_priya_1",
+      "voice": "priya",
+      "text": "Half of what he says never happened.",
+      "style": "whisper"
+    },
+    {
+      "id": "l07_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l07_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_farida_happy1",
+      "voice": "farida",
+      "text": "Lovely. Everyone's behaving.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_farida_happy2",
+      "voice": "farida",
+      "text": "This is a sensible table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_farida_annoyed1",
+      "voice": "farida",
+      "text": "Somebody has arranged this badly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_farida_annoyed2",
+      "voice": "farida",
+      "text": "I've seen this coming all evening.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_farida_fight1",
+      "voice": "farida",
+      "text": "That is quite enough from you.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_farida_fight2",
+      "voice": "farida",
+      "text": "Sit down and eat your dinner.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l07_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l07_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l07_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l07_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l07_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l07_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l07_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l07_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l8_intro",
+      "voice": "host",
+      "text": "An ex, a new partner, and a small hall. Seat them well.",
+      "style": "warm"
+    },
+    {
+      "id": "l08_kiran_1",
+      "voice": "kiran",
+      "text": "Keep me off Dev's table and I'll say nothing all evening.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_nisha_1",
+      "voice": "nisha",
+      "text": "Wherever Dev sits, I sit. That isn't negotiable.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_dev_1",
+      "voice": "dev",
+      "text": "Nisha and I would rather be together, if it's all the same.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_meena_1",
+      "voice": "meena",
+      "text": "If Lata sits with me, I'm leaving.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_arjun_1",
+      "voice": "arjun",
+      "text": "Don't you dare split me from Priya.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_kavya_1",
+      "voice": "kavya",
+      "text": "Two couples, one ex, and a very long evening ahead.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_lata_1",
+      "voice": "lata",
+      "text": "Nisha chose Dev. Kiran has to live with it.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_ravi_1",
+      "voice": "ravi",
+      "text": "I'm staying well out of all of this.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_sunil_1",
+      "voice": "sunil",
+      "text": "Young people and their seating arrangements.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_priya_1",
+      "voice": "priya",
+      "text": "Kiran keeps looking over at their table.",
+      "style": "whisper"
+    },
+    {
+      "id": "l08_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_nisha_happy1",
+      "voice": "nisha",
+      "text": "Good. We're together.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_nisha_happy2",
+      "voice": "nisha",
+      "text": "This table suits us.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_nisha_annoyed1",
+      "voice": "nisha",
+      "text": "I'm not sitting through this quietly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_nisha_annoyed2",
+      "voice": "nisha",
+      "text": "This won't work at all.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_nisha_fight1",
+      "voice": "nisha",
+      "text": "Don't you dare speak to him like that.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_nisha_fight2",
+      "voice": "nisha",
+      "text": "We're leaving if this carries on.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l08_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l08_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l08_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l08_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l08_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l08_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l08_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l08_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l08_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l9_intro",
+      "voice": "host",
+      "text": "Twelve guests tonight, and everyone has heard something about someone.",
+      "style": "warm"
+    },
+    {
+      "id": "l09_kavya_1",
+      "voice": "kavya",
+      "text": "Meena told me about Lata. Listen to Meena first.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_meena_1",
+      "voice": "meena",
+      "text": "Ask Priya about the couple everyone admires.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_priya_1",
+      "voice": "priya",
+      "text": "Kiran won't sit near Dev. I heard it from Nisha.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_nisha_1",
+      "voice": "nisha",
+      "text": "Dev and I are a pair. Everyone else can arrange themselves.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_farida_1",
+      "voice": "farida",
+      "text": "Sunil heard what Mohan said. Sit them apart, please.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_lata_1",
+      "voice": "lata",
+      "text": "Kavya has been carrying messages all evening.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_arjun_1",
+      "voice": "arjun",
+      "text": "I only care where Priya ends up.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_ravi_1",
+      "voice": "ravi",
+      "text": "Twelve people. Three tables. Somebody is going to be cross.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_kiran_1",
+      "voice": "kiran",
+      "text": "I told Nisha, and Nisha told everyone else.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_dev_1",
+      "voice": "dev",
+      "text": "This family runs on gossip and cold rice.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_mohan_1",
+      "voice": "mohan",
+      "text": "I said nothing about Sunil. Nothing worth repeating.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_sunil_1",
+      "voice": "sunil",
+      "text": "I know exactly what was said. Farida told me.",
+      "style": "whisper"
+    },
+    {
+      "id": "l09_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l09_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l09_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l09_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l09_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l09_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l09_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_nisha_happy1",
+      "voice": "nisha",
+      "text": "Good. We're together.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_nisha_happy2",
+      "voice": "nisha",
+      "text": "This table suits us.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_nisha_annoyed1",
+      "voice": "nisha",
+      "text": "I'm not sitting through this quietly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_nisha_annoyed2",
+      "voice": "nisha",
+      "text": "This won't work at all.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_nisha_fight1",
+      "voice": "nisha",
+      "text": "Don't you dare speak to him like that.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_nisha_fight2",
+      "voice": "nisha",
+      "text": "We're leaving if this carries on.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l09_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_farida_happy1",
+      "voice": "farida",
+      "text": "Lovely. Everyone's behaving.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_farida_happy2",
+      "voice": "farida",
+      "text": "This is a sensible table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l09_farida_annoyed1",
+      "voice": "farida",
+      "text": "Somebody has arranged this badly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_farida_annoyed2",
+      "voice": "farida",
+      "text": "I've seen this coming all evening.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l09_farida_fight1",
+      "voice": "farida",
+      "text": "That is quite enough from you.",
+      "style": "shout"
+    },
+    {
+      "id": "l09_farida_fight2",
+      "voice": "farida",
+      "text": "Sit down and eat your dinner.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l10_intro",
+      "voice": "host",
+      "text": "One guest will say nothing all evening. The others will say plenty.",
+      "style": "warm"
+    },
+    {
+      "id": "l10_farida_1",
+      "voice": "farida",
+      "text": "Anita will not sit with Ravi. She never says it, but she won't.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_farida_2",
+      "voice": "farida",
+      "text": "And Meena and Lata are still not speaking. Don't test it.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_priya_1",
+      "voice": "priya",
+      "text": "Arjun and I stay together. That's the only rule I have.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_nisha_1",
+      "voice": "nisha",
+      "text": "Kiran won't sit near Dev, and Dev won't sit without me.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_mohan_1",
+      "voice": "mohan",
+      "text": "Sunil and I are fine. We're old friends.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_sunil_1",
+      "voice": "sunil",
+      "text": "Mohan and I have not spoken since the business. Keep us apart.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_ravi_1",
+      "voice": "ravi",
+      "text": "Anita hasn't said a word to me all year. I don't know why.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_lata_1",
+      "voice": "lata",
+      "text": "Somebody should just ask Anita. Nobody ever does.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_meena_1",
+      "voice": "meena",
+      "text": "I'm not the difficult one here. Ask anyone.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_kiran_1",
+      "voice": "kiran",
+      "text": "Anita is the only sensible one at this wedding.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_dev_1",
+      "voice": "dev",
+      "text": "Four tables and I still can't sit anywhere Kiran is.",
+      "style": "whisper"
+    },
+    {
+      "id": "l10_anita_happy1",
+      "voice": "anita",
+      "text": "Fine.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_anita_happy2",
+      "voice": "anita",
+      "text": "Thank you.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_anita_annoyed1",
+      "voice": "anita",
+      "text": "Hm.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_anita_annoyed2",
+      "voice": "anita",
+      "text": "I see.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_anita_fight1",
+      "voice": "anita",
+      "text": "No.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_anita_fight2",
+      "voice": "anita",
+      "text": "Enough.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l10_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l10_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l10_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l10_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l10_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_nisha_happy1",
+      "voice": "nisha",
+      "text": "Good. We're together.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_nisha_happy2",
+      "voice": "nisha",
+      "text": "This table suits us.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_nisha_annoyed1",
+      "voice": "nisha",
+      "text": "I'm not sitting through this quietly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_nisha_annoyed2",
+      "voice": "nisha",
+      "text": "This won't work at all.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_nisha_fight1",
+      "voice": "nisha",
+      "text": "Don't you dare speak to him like that.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_nisha_fight2",
+      "voice": "nisha",
+      "text": "We're leaving if this carries on.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l10_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_farida_happy1",
+      "voice": "farida",
+      "text": "Lovely. Everyone's behaving.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_farida_happy2",
+      "voice": "farida",
+      "text": "This is a sensible table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l10_farida_annoyed1",
+      "voice": "farida",
+      "text": "Somebody has arranged this badly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_farida_annoyed2",
+      "voice": "farida",
+      "text": "I've seen this coming all evening.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l10_farida_fight1",
+      "voice": "farida",
+      "text": "That is quite enough from you.",
+      "style": "shout"
+    },
+    {
+      "id": "l10_farida_fight2",
+      "voice": "farida",
+      "text": "Sit down and eat your dinner.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l11_intro",
+      "voice": "host",
+      "text": "Fourteen guests, four tables, and no room for mistakes.",
+      "style": "warm"
+    },
+    {
+      "id": "l11_kavya_1",
+      "voice": "kavya",
+      "text": "Meena and Lata, the property case. Still not speaking.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_arjun_1",
+      "voice": "arjun",
+      "text": "Don't split me from Priya. I'm only asking once.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_nisha_1",
+      "voice": "nisha",
+      "text": "Kiran won't sit near Dev, and I won't sit without Dev.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_sunil_1",
+      "voice": "sunil",
+      "text": "Not Mohan's table. Any other table, happily.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_diya_1",
+      "voice": "diya",
+      "text": "Ayaan has to be with me. He won't last otherwise.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_ravi_1",
+      "voice": "ravi",
+      "text": "Mohan and I had words about the hall booking. Keep us apart.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_mohan_1",
+      "voice": "mohan",
+      "text": "Everyone in this family has a grievance. I have several.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_meena_1",
+      "voice": "meena",
+      "text": "Fourteen of us and I still can't sit where I like.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_lata_1",
+      "voice": "lata",
+      "text": "Ravi started the argument about the hall, not Mohan.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_priya_1",
+      "voice": "priya",
+      "text": "There is no arrangement where everyone is happy.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_kiran_1",
+      "voice": "kiran",
+      "text": "I'll sit at any table that isn't Dev's.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_dev_1",
+      "voice": "dev",
+      "text": "Nisha and I will manage, wherever you put us.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_farida_1",
+      "voice": "farida",
+      "text": "Every one of them has told me a different story.",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_ayaan_1",
+      "voice": "ayaan",
+      "text": "I want to sit with Amma!",
+      "style": "whisper"
+    },
+    {
+      "id": "l11_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l11_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_nisha_happy1",
+      "voice": "nisha",
+      "text": "Good. We're together.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_nisha_happy2",
+      "voice": "nisha",
+      "text": "This table suits us.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_nisha_annoyed1",
+      "voice": "nisha",
+      "text": "I'm not sitting through this quietly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_nisha_annoyed2",
+      "voice": "nisha",
+      "text": "This won't work at all.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_nisha_fight1",
+      "voice": "nisha",
+      "text": "Don't you dare speak to him like that.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_nisha_fight2",
+      "voice": "nisha",
+      "text": "We're leaving if this carries on.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l11_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_farida_happy1",
+      "voice": "farida",
+      "text": "Lovely. Everyone's behaving.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_farida_happy2",
+      "voice": "farida",
+      "text": "This is a sensible table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_farida_annoyed1",
+      "voice": "farida",
+      "text": "Somebody has arranged this badly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_farida_annoyed2",
+      "voice": "farida",
+      "text": "I've seen this coming all evening.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_farida_fight1",
+      "voice": "farida",
+      "text": "That is quite enough from you.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_farida_fight2",
+      "voice": "farida",
+      "text": "Sit down and eat your dinner.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_ayaan_happy1",
+      "voice": "ayaan",
+      "text": "I like this chair!",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_ayaan_happy2",
+      "voice": "ayaan",
+      "text": "Amma, look, I'm here!",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_ayaan_annoyed1",
+      "voice": "ayaan",
+      "text": "I don't want to sit here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_ayaan_annoyed2",
+      "voice": "ayaan",
+      "text": "This is boring.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_ayaan_fight1",
+      "voice": "ayaan",
+      "text": "No! I don't want to!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_ayaan_fight2",
+      "voice": "ayaan",
+      "text": "Amma! Ammaaa!",
+      "style": "shout"
+    },
+    {
+      "id": "l11_diya_happy1",
+      "voice": "diya",
+      "text": "Thank you. This is perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_diya_happy2",
+      "voice": "diya",
+      "text": "Ayaan will settle here.",
+      "style": "pleased"
+    },
+    {
+      "id": "l11_diya_annoyed1",
+      "voice": "diya",
+      "text": "This is going to be difficult.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_diya_annoyed2",
+      "voice": "diya",
+      "text": "He won't sit still here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l11_diya_fight1",
+      "voice": "diya",
+      "text": "Not in front of the child, please.",
+      "style": "shout"
+    },
+    {
+      "id": "l11_diya_fight2",
+      "voice": "diya",
+      "text": "I have had a very long day.",
+      "style": "shout"
+    },
+    {
+      "id": "host_l12_intro",
+      "voice": "host",
+      "text": "The bride's family and the groom's. Sixteen guests. Get them seated.",
+      "style": "warm"
+    },
+    {
+      "id": "l12_kavya_1",
+      "voice": "kavya",
+      "text": "Meena and Lata. The property case. You know how this goes.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_arjun_1",
+      "voice": "arjun",
+      "text": "Priya and I sit together. That's the one thing I'll insist on.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_nisha_1",
+      "voice": "nisha",
+      "text": "Kiran and Dev cannot be at the same table. And I stay with Dev.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_sunil_1",
+      "voice": "sunil",
+      "text": "Mohan and I are done. Different tables, please.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_diya_1",
+      "voice": "diya",
+      "text": "Ayaan stays with me. He's three, and he's tired.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_vikram_1",
+      "voice": "vikram",
+      "text": "Keep Ravi away from me and the groom's side behaves.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_farida_1",
+      "voice": "farida",
+      "text": "Anita won't sit near Vikram. She told me years ago and never again.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_ravi_1",
+      "voice": "ravi",
+      "text": "Vikram started it at the engagement. Ask anyone.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_mohan_1",
+      "voice": "mohan",
+      "text": "At my wedding, sixteen people sat wherever they liked.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_meena_1",
+      "voice": "meena",
+      "text": "Sixteen of us. Somebody is bound to leave early.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_lata_1",
+      "voice": "lata",
+      "text": "The groom's side and the bride's side, and here we all are.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_priya_1",
+      "voice": "priya",
+      "text": "This is the whole family in one room. Good luck.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_kiran_1",
+      "voice": "kiran",
+      "text": "Four tables. One of them has to have Dev at it.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_dev_1",
+      "voice": "dev",
+      "text": "I've apologised twice. It hasn't helped.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_ayaan_1",
+      "voice": "ayaan",
+      "text": "Amma! Amma, where do we sit?",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_anita_1",
+      "voice": "anita",
+      "text": "I'll sit wherever you put me.",
+      "style": "whisper"
+    },
+    {
+      "id": "l12_meena_happy1",
+      "voice": "meena",
+      "text": "Now this is a proper wedding seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_meena_happy2",
+      "voice": "meena",
+      "text": "Lovely. Absolutely lovely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_meena_annoyed1",
+      "voice": "meena",
+      "text": "I asked for the far chair.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_meena_annoyed2",
+      "voice": "meena",
+      "text": "Not next to her.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_meena_fight1",
+      "voice": "meena",
+      "text": "You knew exactly what you were doing!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_meena_fight2",
+      "voice": "meena",
+      "text": "Say that again, I dare you.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_lata_happy1",
+      "voice": "lata",
+      "text": "This table will do nicely.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_lata_happy2",
+      "voice": "lata",
+      "text": "Right next to the flowers.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_lata_annoyed1",
+      "voice": "lata",
+      "text": "Who chose this chair?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_lata_annoyed2",
+      "voice": "lata",
+      "text": "I'd rather stand.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_lata_fight1",
+      "voice": "lata",
+      "text": "Don't you start with me.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_lata_fight2",
+      "voice": "lata",
+      "text": "Everyone heard you say that.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_arjun_happy1",
+      "voice": "arjun",
+      "text": "Now that's a good seat.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_arjun_happy2",
+      "voice": "arjun",
+      "text": "Right beside Priya. Ideal.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_arjun_annoyed1",
+      "voice": "arjun",
+      "text": "I'll manage, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_arjun_annoyed2",
+      "voice": "arjun",
+      "text": "Bit far from everyone.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_arjun_fight1",
+      "voice": "arjun",
+      "text": "Say it to my face, then!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_arjun_fight2",
+      "voice": "arjun",
+      "text": "You've had it in for me all night.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_priya_happy1",
+      "voice": "priya",
+      "text": "Oh, I love this table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_priya_happy2",
+      "voice": "priya",
+      "text": "Right where I wanted to be.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_priya_annoyed1",
+      "voice": "priya",
+      "text": "This chair is wobbly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_priya_annoyed2",
+      "voice": "priya",
+      "text": "Couldn't I sit elsewhere?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_priya_fight1",
+      "voice": "priya",
+      "text": "Oh, honestly!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_priya_fight2",
+      "voice": "priya",
+      "text": "You take that back.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_ravi_happy1",
+      "voice": "ravi",
+      "text": "Good spot, this one.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_ravi_happy2",
+      "voice": "ravi",
+      "text": "Close to the food, perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_ravi_annoyed1",
+      "voice": "ravi",
+      "text": "Bit cramped here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_ravi_annoyed2",
+      "voice": "ravi",
+      "text": "I'll squeeze in, I suppose.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_ravi_fight1",
+      "voice": "ravi",
+      "text": "That's enough out of you.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_ravi_fight2",
+      "voice": "ravi",
+      "text": "Take it outside!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_kavya_happy1",
+      "voice": "kavya",
+      "text": "Oh, this is a lovely table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_kavya_happy2",
+      "voice": "kavya",
+      "text": "I could sit here all evening.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_kavya_annoyed1",
+      "voice": "kavya",
+      "text": "Hm. I've heard things about this table.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_kavya_annoyed2",
+      "voice": "kavya",
+      "text": "Not what I'd have chosen.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_kavya_fight1",
+      "voice": "kavya",
+      "text": "Don't think I don't know what you said!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_kavya_fight2",
+      "voice": "kavya",
+      "text": "Everyone is going to hear about this.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_kiran_happy1",
+      "voice": "kiran",
+      "text": "This will do. Nicely away from everyone.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_kiran_happy2",
+      "voice": "kiran",
+      "text": "Good. I can see the whole room.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_kiran_annoyed1",
+      "voice": "kiran",
+      "text": "This is not where I asked to be.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_kiran_annoyed2",
+      "voice": "kiran",
+      "text": "I would rather not be here, frankly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_kiran_fight1",
+      "voice": "kiran",
+      "text": "You have some nerve.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_kiran_fight2",
+      "voice": "kiran",
+      "text": "I am not the one who started this.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_dev_happy1",
+      "voice": "dev",
+      "text": "This is nice. Really nice.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_dev_happy2",
+      "voice": "dev",
+      "text": "No complaints from me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_dev_annoyed1",
+      "voice": "dev",
+      "text": "It's fine. It's absolutely fine.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_dev_annoyed2",
+      "voice": "dev",
+      "text": "I'll make it work.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_dev_fight1",
+      "voice": "dev",
+      "text": "I have apologised. What more do you want?",
+      "style": "shout"
+    },
+    {
+      "id": "l12_dev_fight2",
+      "voice": "dev",
+      "text": "That's enough, honestly.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_nisha_happy1",
+      "voice": "nisha",
+      "text": "Good. We're together.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_nisha_happy2",
+      "voice": "nisha",
+      "text": "This table suits us.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_nisha_annoyed1",
+      "voice": "nisha",
+      "text": "I'm not sitting through this quietly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_nisha_annoyed2",
+      "voice": "nisha",
+      "text": "This won't work at all.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_nisha_fight1",
+      "voice": "nisha",
+      "text": "Don't you dare speak to him like that.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_nisha_fight2",
+      "voice": "nisha",
+      "text": "We're leaving if this carries on.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_mohan_happy1",
+      "voice": "mohan",
+      "text": "Now this is how a wedding should be arranged.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_mohan_happy2",
+      "voice": "mohan",
+      "text": "Excellent. Properly done.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_mohan_annoyed1",
+      "voice": "mohan",
+      "text": "In my day, guests were seated properly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_mohan_annoyed2",
+      "voice": "mohan",
+      "text": "Hmph. I have seen better.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_mohan_fight1",
+      "voice": "mohan",
+      "text": "Do you know who you are talking to?",
+      "style": "shout"
+    },
+    {
+      "id": "l12_mohan_fight2",
+      "voice": "mohan",
+      "text": "I shall be speaking to your father.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_sunil_happy1",
+      "voice": "sunil",
+      "text": "Good table. Good company.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_sunil_happy2",
+      "voice": "sunil",
+      "text": "I've no complaints.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_sunil_annoyed1",
+      "voice": "sunil",
+      "text": "This is a poor arrangement.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_sunil_annoyed2",
+      "voice": "sunil",
+      "text": "I'll sit here. Reluctantly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_sunil_fight1",
+      "voice": "sunil",
+      "text": "You still owe me, and you know it.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_sunil_fight2",
+      "voice": "sunil",
+      "text": "Don't test me tonight.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_farida_happy1",
+      "voice": "farida",
+      "text": "Lovely. Everyone's behaving.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_farida_happy2",
+      "voice": "farida",
+      "text": "This is a sensible table.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_farida_annoyed1",
+      "voice": "farida",
+      "text": "Somebody has arranged this badly.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_farida_annoyed2",
+      "voice": "farida",
+      "text": "I've seen this coming all evening.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_farida_fight1",
+      "voice": "farida",
+      "text": "That is quite enough from you.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_farida_fight2",
+      "voice": "farida",
+      "text": "Sit down and eat your dinner.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_ayaan_happy1",
+      "voice": "ayaan",
+      "text": "I like this chair!",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_ayaan_happy2",
+      "voice": "ayaan",
+      "text": "Amma, look, I'm here!",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_ayaan_annoyed1",
+      "voice": "ayaan",
+      "text": "I don't want to sit here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_ayaan_annoyed2",
+      "voice": "ayaan",
+      "text": "This is boring.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_ayaan_fight1",
+      "voice": "ayaan",
+      "text": "No! I don't want to!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_ayaan_fight2",
+      "voice": "ayaan",
+      "text": "Amma! Ammaaa!",
+      "style": "shout"
+    },
+    {
+      "id": "l12_diya_happy1",
+      "voice": "diya",
+      "text": "Thank you. This is perfect.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_diya_happy2",
+      "voice": "diya",
+      "text": "Ayaan will settle here.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_diya_annoyed1",
+      "voice": "diya",
+      "text": "This is going to be difficult.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_diya_annoyed2",
+      "voice": "diya",
+      "text": "He won't sit still here.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_diya_fight1",
+      "voice": "diya",
+      "text": "Not in front of the child, please.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_diya_fight2",
+      "voice": "diya",
+      "text": "I have had a very long day.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_anita_happy1",
+      "voice": "anita",
+      "text": "Fine.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_anita_happy2",
+      "voice": "anita",
+      "text": "Thank you.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_anita_annoyed1",
+      "voice": "anita",
+      "text": "Hm.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_anita_annoyed2",
+      "voice": "anita",
+      "text": "I see.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_anita_fight1",
+      "voice": "anita",
+      "text": "No.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_anita_fight2",
+      "voice": "anita",
+      "text": "Enough.",
+      "style": "shout"
+    },
+    {
+      "id": "l12_vikram_happy1",
+      "voice": "vikram",
+      "text": "Good. That's settled.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_vikram_happy2",
+      "voice": "vikram",
+      "text": "This works for me.",
+      "style": "pleased"
+    },
+    {
+      "id": "l12_vikram_annoyed1",
+      "voice": "vikram",
+      "text": "Who arranged these tables?",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_vikram_annoyed2",
+      "voice": "vikram",
+      "text": "I'm not happy about this.",
+      "style": "annoyed"
+    },
+    {
+      "id": "l12_vikram_fight1",
+      "voice": "vikram",
+      "text": "You want to take this outside?",
+      "style": "shout"
+    },
+    {
+      "id": "l12_vikram_fight2",
+      "voice": "vikram",
+      "text": "Say that again. Go on.",
+      "style": "shout"
     }
   ],
   "sfx": [

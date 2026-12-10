@@ -1,0 +1,76 @@
+{
+  "id": 3,
+  "title": "Rumour mill",
+  "intro": "host_l3_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 }
+  ],
+  "guests": ["kavya", "ravi", "kiran", "arjun", "priya", "meena"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "ravi",
+      "b": "kiran",
+      "oneWay": false,
+      "why": "Ravi and Kiran broke up in Goa, and neither will say whose fault it was."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "kavya",
+      "line": "l03_kavya_1",
+      "text": "Ravi and Kiran broke up in Goa. Don't put them together.",
+      "reveals": [{ "type": "hates", "a": "ravi", "b": "kiran" }],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l03_kavya_2",
+      "text": "Priya and Arjun are the only happy ones in this hall.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l03_ravi_1",
+      "text": "Kiran is coming? Nobody warned me.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l03_kiran_1",
+      "text": "I would rather not discuss Goa tonight.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l03_arjun_1",
+      "text": "Don't split me from Priya and we'll get along fine.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l03_priya_1",
+      "text": "Kavya has already told me everything, twice.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l03_meena_1",
+      "text": "Kavya told me about you two as well.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

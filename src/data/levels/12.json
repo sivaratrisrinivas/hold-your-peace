@@ -1,0 +1,184 @@
+{
+  "id": 12,
+  "title": "The big day",
+  "intro": "host_l12_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 },
+    { "id": "t4", "seats": 4 }
+  ],
+  "guests": ["meena", "lata", "arjun", "priya", "ravi", "kavya", "kiran", "dev", "nisha", "mohan", "sunil", "farida", "ayaan", "diya", "anita", "vikram"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": false,
+      "why": "Kiran has been telling everyone what Dev did at the engagement."
+    },
+    {
+      "type": "loves",
+      "a": "dev",
+      "b": "nisha",
+      "why": "Dev and Nisha came as a pair, and Nisha will not be seated apart from him."
+    },
+    {
+      "type": "hates",
+      "a": "mohan",
+      "b": "sunil",
+      "oneWay": false,
+      "why": "Mohan and Sunil have been avoiding each other since the business went wrong."
+    },
+    {
+      "type": "needsParent",
+      "a": "ayaan",
+      "b": "diya",
+      "why": "Ayaan won't sit still unless his mother is at the same table."
+    },
+    {
+      "type": "hates",
+      "a": "vikram",
+      "b": "ravi",
+      "oneWay": false,
+      "why": "Vikram and Ravi had a shouting match over the seating at the engagement."
+    },
+    {
+      "type": "hates",
+      "a": "anita",
+      "b": "vikram",
+      "oneWay": true,
+      "why": "Anita has never forgiven Vikram for the land, and has never said a word about it."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "kavya",
+      "line": "l12_kavya_1",
+      "text": "Meena and Lata. The property case. You know how this goes.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l12_arjun_1",
+      "text": "Priya and I sit together. That's the one thing I'll insist on.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "nisha",
+      "line": "l12_nisha_1",
+      "text": "Kiran and Dev cannot be at the same table. And I stay with Dev.",
+      "reveals": [
+        { "type": "hates", "a": "kiran", "b": "dev" },
+        { "type": "loves", "a": "dev", "b": "nisha" }
+      ],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l12_sunil_1",
+      "text": "Mohan and I are done. Different tables, please.",
+      "reveals": [{ "type": "hates", "a": "mohan", "b": "sunil" }],
+      "reliable": true
+    },
+    {
+      "speaker": "diya",
+      "line": "l12_diya_1",
+      "text": "Ayaan stays with me. He's three, and he's tired.",
+      "reveals": [{ "type": "needsParent", "a": "ayaan", "b": "diya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "vikram",
+      "line": "l12_vikram_1",
+      "text": "Keep Ravi away from me and the groom's side behaves.",
+      "reveals": [{ "type": "hates", "a": "vikram", "b": "ravi" }],
+      "reliable": true
+    },
+    {
+      "speaker": "farida",
+      "line": "l12_farida_1",
+      "text": "Anita won't sit near Vikram. She told me years ago and never again.",
+      "reveals": [{ "type": "hates", "a": "anita", "b": "vikram" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l12_ravi_1",
+      "text": "Vikram started it at the engagement. Ask anyone.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "mohan",
+      "line": "l12_mohan_1",
+      "text": "At my wedding, sixteen people sat wherever they liked.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l12_meena_1",
+      "text": "Sixteen of us. Somebody is bound to leave early.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l12_lata_1",
+      "text": "The groom's side and the bride's side, and here we all are.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l12_priya_1",
+      "text": "This is the whole family in one room. Good luck.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l12_kiran_1",
+      "text": "Four tables. One of them has to have Dev at it.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l12_dev_1",
+      "text": "I've apologised twice. It hasn't helped.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ayaan",
+      "line": "l12_ayaan_1",
+      "text": "Amma! Amma, where do we sit?",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "anita",
+      "line": "l12_anita_1",
+      "text": "I'll sit wherever you put me.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

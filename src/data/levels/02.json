@@ -1,0 +1,69 @@
+{
+  "id": 2,
+  "title": "Lovebirds",
+  "intro": "host_l2_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 }
+  ],
+  "guests": ["arjun", "priya", "meena", "lata", "ravi", "kavya"],
+  "rules": [
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "arjun",
+      "line": "l02_arjun_1",
+      "text": "Don't you dare split me from Priya.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l02_priya_1",
+      "text": "Arjun and I are glued together tonight.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l02_meena_1",
+      "text": "If Lata sits with me, I'm leaving.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l02_lata_1",
+      "text": "Meena is still counting the money from that case.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l02_ravi_1",
+      "text": "Six of us and two tables. How hard can this be?",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l02_kavya_1",
+      "text": "Watch them all scatter the moment you point at a chair.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

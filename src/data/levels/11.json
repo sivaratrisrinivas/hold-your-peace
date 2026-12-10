@@ -1,0 +1,163 @@
+{
+  "id": 11,
+  "title": "Full house",
+  "intro": "host_l11_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 },
+    { "id": "t4", "seats": 4 }
+  ],
+  "guests": ["meena", "lata", "arjun", "priya", "ravi", "kavya", "kiran", "dev", "nisha", "mohan", "sunil", "farida", "ayaan", "diya"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": false,
+      "why": "Kiran has been telling everyone what Dev did at the engagement."
+    },
+    {
+      "type": "loves",
+      "a": "dev",
+      "b": "nisha",
+      "why": "Dev and Nisha came as a pair, and Nisha will not be seated apart from him."
+    },
+    {
+      "type": "hates",
+      "a": "mohan",
+      "b": "sunil",
+      "oneWay": false,
+      "why": "Mohan and Sunil have been avoiding each other since the business went wrong."
+    },
+    {
+      "type": "needsParent",
+      "a": "ayaan",
+      "b": "diya",
+      "why": "Ayaan won't sit still unless his mother is at the same table."
+    },
+    {
+      "type": "hates",
+      "a": "ravi",
+      "b": "mohan",
+      "oneWay": false,
+      "why": "Ravi and Mohan fell out over the wedding hall booking."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "kavya",
+      "line": "l11_kavya_1",
+      "text": "Meena and Lata, the property case. Still not speaking.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l11_arjun_1",
+      "text": "Don't split me from Priya. I'm only asking once.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "nisha",
+      "line": "l11_nisha_1",
+      "text": "Kiran won't sit near Dev, and I won't sit without Dev.",
+      "reveals": [
+        { "type": "hates", "a": "kiran", "b": "dev" },
+        { "type": "loves", "a": "dev", "b": "nisha" }
+      ],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l11_sunil_1",
+      "text": "Not Mohan's table. Any other table, happily.",
+      "reveals": [{ "type": "hates", "a": "mohan", "b": "sunil" }],
+      "reliable": true
+    },
+    {
+      "speaker": "diya",
+      "line": "l11_diya_1",
+      "text": "Ayaan has to be with me. He won't last otherwise.",
+      "reveals": [{ "type": "needsParent", "a": "ayaan", "b": "diya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l11_ravi_1",
+      "text": "Mohan and I had words about the hall booking. Keep us apart.",
+      "reveals": [{ "type": "hates", "a": "ravi", "b": "mohan" }],
+      "reliable": true
+    },
+    {
+      "speaker": "mohan",
+      "line": "l11_mohan_1",
+      "text": "Everyone in this family has a grievance. I have several.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l11_meena_1",
+      "text": "Fourteen of us and I still can't sit where I like.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l11_lata_1",
+      "text": "Ravi started the argument about the hall, not Mohan.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l11_priya_1",
+      "text": "There is no arrangement where everyone is happy.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l11_kiran_1",
+      "text": "I'll sit at any table that isn't Dev's.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l11_dev_1",
+      "text": "Nisha and I will manage, wherever you put us.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "farida",
+      "line": "l11_farida_1",
+      "text": "Every one of them has told me a different story.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ayaan",
+      "line": "l11_ayaan_1",
+      "text": "I want to sit with Amma!",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

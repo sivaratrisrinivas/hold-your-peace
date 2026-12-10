@@ -1,0 +1,136 @@
+{
+  "id": 10,
+  "title": "The quiet one",
+  "intro": "host_l10_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 },
+    { "id": "t4", "seats": 4 }
+  ],
+  "guests": ["anita", "meena", "lata", "arjun", "priya", "ravi", "kiran", "dev", "nisha", "mohan", "sunil", "farida"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": false,
+      "why": "Kiran has been telling everyone what Dev did at the engagement."
+    },
+    {
+      "type": "loves",
+      "a": "dev",
+      "b": "nisha",
+      "why": "Dev and Nisha came as a pair, and Nisha will not be seated apart from him."
+    },
+    {
+      "type": "hates",
+      "a": "anita",
+      "b": "ravi",
+      "oneWay": true,
+      "why": "Anita has never forgiven Ravi over the land, and has never once said so."
+    },
+    {
+      "type": "hates",
+      "a": "mohan",
+      "b": "sunil",
+      "oneWay": false,
+      "why": "Mohan and Sunil have been avoiding each other since the business went wrong."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "farida",
+      "line": "l10_farida_1",
+      "text": "Anita will not sit with Ravi. She never says it, but she won't.",
+      "reveals": [{ "type": "hates", "a": "anita", "b": "ravi" }],
+      "reliable": true
+    },
+    {
+      "speaker": "farida",
+      "line": "l10_farida_2",
+      "text": "And Meena and Lata are still not speaking. Don't test it.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l10_priya_1",
+      "text": "Arjun and I stay together. That's the only rule I have.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "nisha",
+      "line": "l10_nisha_1",
+      "text": "Kiran won't sit near Dev, and Dev won't sit without me.",
+      "reveals": [
+        { "type": "hates", "a": "kiran", "b": "dev" },
+        { "type": "loves", "a": "dev", "b": "nisha" }
+      ],
+      "reliable": true
+    },
+    {
+      "speaker": "mohan",
+      "line": "l10_mohan_1",
+      "text": "Sunil and I are fine. We're old friends.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l10_sunil_1",
+      "text": "Mohan and I have not spoken since the business. Keep us apart.",
+      "reveals": [{ "type": "hates", "a": "mohan", "b": "sunil" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l10_ravi_1",
+      "text": "Anita hasn't said a word to me all year. I don't know why.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l10_lata_1",
+      "text": "Somebody should just ask Anita. Nobody ever does.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l10_meena_1",
+      "text": "I'm not the difficult one here. Ask anyone.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l10_kiran_1",
+      "text": "Anita is the only sensible one at this wedding.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l10_dev_1",
+      "text": "Four tables and I still can't sit anywhere Kiran is.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

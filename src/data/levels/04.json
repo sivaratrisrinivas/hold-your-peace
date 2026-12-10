@@ -1,0 +1,82 @@
+{
+  "id": 4,
+  "title": "The kids",
+  "intro": "host_l4_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 }
+  ],
+  "guests": ["ayaan", "diya", "meena", "lata", "arjun", "priya", "ravi", "kavya"],
+  "rules": [
+    {
+      "type": "needsParent",
+      "a": "ayaan",
+      "b": "diya",
+      "why": "Ayaan won't sit still unless his mother is at the same table."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "diya",
+      "line": "l04_diya_1",
+      "text": "Ayaan will not sit still unless he's at my table.",
+      "reveals": [{ "type": "needsParent", "a": "ayaan", "b": "diya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "ayaan",
+      "line": "l04_ayaan_1",
+      "text": "I want to sit with Amma. Now.",
+      "reveals": [{ "type": "needsParent", "a": "ayaan", "b": "diya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l04_arjun_1",
+      "text": "Don't you dare split me from Priya.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l04_meena_1",
+      "text": "If Lata sits with me, I'm leaving.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l04_lata_1",
+      "text": "Meena has been like this since the case.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l04_ravi_1",
+      "text": "Eight of us and one small boy. Good luck.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kavya",
+      "line": "l04_kavya_1",
+      "text": "The boy is fine. He just wants his mother nearby.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}

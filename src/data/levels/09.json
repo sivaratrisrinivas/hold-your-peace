@@ -1,0 +1,132 @@
+{
+  "id": 9,
+  "title": "Grapevine",
+  "intro": "host_l9_intro",
+  "tables": [
+    { "id": "t1", "seats": 4 },
+    { "id": "t2", "seats": 4 },
+    { "id": "t3", "seats": 4 }
+  ],
+  "guests": ["kavya", "meena", "lata", "arjun", "priya", "ravi", "kiran", "dev", "nisha", "mohan", "sunil", "farida"],
+  "rules": [
+    {
+      "type": "hates",
+      "a": "meena",
+      "b": "lata",
+      "oneWay": false,
+      "why": "Meena and Lata haven't spoken since the property case."
+    },
+    {
+      "type": "loves",
+      "a": "arjun",
+      "b": "priya",
+      "why": "Priya and Arjun arrived together and will leave together."
+    },
+    {
+      "type": "hates",
+      "a": "kiran",
+      "b": "dev",
+      "oneWay": false,
+      "why": "Kiran has been telling everyone what Dev did at the engagement."
+    },
+    {
+      "type": "loves",
+      "a": "dev",
+      "b": "nisha",
+      "why": "Dev and Nisha came as a pair, and Nisha will not be seated apart from him."
+    },
+    {
+      "type": "hates",
+      "a": "mohan",
+      "b": "sunil",
+      "oneWay": true,
+      "why": "Mohan has been repeating something about Sunil's business, and Sunil has heard it."
+    }
+  ],
+  "gossip": [
+    {
+      "speaker": "kavya",
+      "line": "l09_kavya_1",
+      "text": "Meena told me about Lata. Listen to Meena first.",
+      "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
+      "reliable": true
+    },
+    {
+      "speaker": "meena",
+      "line": "l09_meena_1",
+      "text": "Ask Priya about the couple everyone admires.",
+      "reveals": [{ "type": "loves", "a": "arjun", "b": "priya" }],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l09_priya_1",
+      "text": "Kiran won't sit near Dev. I heard it from Nisha.",
+      "reveals": [{ "type": "hates", "a": "kiran", "b": "dev" }],
+      "reliable": true
+    },
+    {
+      "speaker": "nisha",
+      "line": "l09_nisha_1",
+      "text": "Dev and I are a pair. Everyone else can arrange themselves.",
+      "reveals": [{ "type": "loves", "a": "dev", "b": "nisha" }],
+      "reliable": true
+    },
+    {
+      "speaker": "farida",
+      "line": "l09_farida_1",
+      "text": "Sunil heard what Mohan said. Sit them apart, please.",
+      "reveals": [{ "type": "hates", "a": "mohan", "b": "sunil" }],
+      "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l09_lata_1",
+      "text": "Kavya has been carrying messages all evening.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "arjun",
+      "line": "l09_arjun_1",
+      "text": "I only care where Priya ends up.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l09_ravi_1",
+      "text": "Twelve people. Three tables. Somebody is going to be cross.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "kiran",
+      "line": "l09_kiran_1",
+      "text": "I told Nisha, and Nisha told everyone else.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "dev",
+      "line": "l09_dev_1",
+      "text": "This family runs on gossip and cold rice.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "mohan",
+      "line": "l09_mohan_1",
+      "text": "I said nothing about Sunil. Nothing worth repeating.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "sunil",
+      "line": "l09_sunil_1",
+      "text": "I know exactly what was said. Farida told me.",
+      "reveals": [],
+      "reliable": true
+    }
+  ]
+}
