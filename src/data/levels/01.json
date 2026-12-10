@@ -23,6 +23,27 @@
       "text": "If Lata sits with me, I'm leaving.",
       "reveals": [{ "type": "hates", "a": "meena", "b": "lata" }],
       "reliable": true
+    },
+    {
+      "speaker": "lata",
+      "line": "l01_lata_1",
+      "text": "Ask Meena. She's been keeping score.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "ravi",
+      "line": "l01_ravi_1",
+      "text": "I'll sit anywhere. Just not near the speakers.",
+      "reveals": [],
+      "reliable": true
+    },
+    {
+      "speaker": "priya",
+      "line": "l01_priya_1",
+      "text": "Everyone's been whispering since they arrived.",
+      "reveals": [],
+      "reliable": true
     }
   ]
 }

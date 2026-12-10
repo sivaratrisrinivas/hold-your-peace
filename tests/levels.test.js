@@ -8,6 +8,14 @@ import { evaluate, peaceScore } from "../src/game/rules.js";
 // it must not contain a rule the player has no way to learn. Both halves matter — a level
 // that cannot be won is unbeatable, and a rule nobody hears is invisible, which breaks
 // the one promise the game makes (you find the grudges by listening).
+//
+// A gossip line is allowed to reveal *nothing*. That is not a loophole: it is how the
+// game stays a puzzle. If hovering anyone always handed you a rule, listening would be
+// a chore rather than a skill, and a guest who talks without helping is load-bearing —
+// level 1 leans on it, docs/02's lying uncle is built on it, and level 10's guest who
+// never talks is the same idea taken further. What must hold is the *level's* rules are
+// all learnable, which the second test checks; and a flavour line is checked only to be
+// well-formed, so a broken one cannot slip through.
 
 const dir = fileURLToPath(new URL("../src/data/levels/", import.meta.url));
 const files = readdirSync(dir).filter((name) => name.endsWith(".json")).sort();
@@ -77,12 +85,61 @@ for (const file of files) {
     level.gossip.forEach((g, i) => {
       assert.ok(known.has(g.speaker), `gossip ${i}: unknown speaker ${g.speaker}`);
       assert.ok(typeof g.text === "string" && g.text.length, `gossip ${i}: no text`);
-      assert.ok(Array.isArray(g.reveals) && g.reveals.length, `gossip ${i}: reveals nothing`);
+      // An empty reveals is a flavour line and is fine; what is not fine is a malformed
+      // one, so the field must still be an array of rules that name real guests.
+      assert.ok(Array.isArray(g.reveals), `gossip ${i}: reveals is not an array`);
       for (const r of g.reveals) {
         assert.ok(known.has(r.a), `gossip ${i}: unknown guest ${r.a}`);
         assert.ok(known.has(r.b), `gossip ${i}: unknown guest ${r.b}`);
       }
     });
+  });
+
+  // Every clip a level names must exist in the script, and the words must match.
+  //
+  // The audio is generated ahead of time from audio/lines.json, keyed by the same ids the
+  // level uses. Nothing at runtime checks that pairing: `gen-audio.mjs` builds whatever
+  // the script lists, and the level plays whatever ids it names, so a line added to a
+  // level but not to the script is a guest who silently never speaks — and a line whose
+  // words drifted from the script is a subtitle contradicting the voice. Both are
+  // invisible until a person listens, which is exactly the kind of bug this suite is for.
+  //
+  // Checked here rather than by importing the script from the game, because the script is
+  // a build-time file and must not reach the browser bundle.
+  test(`${file}: every clip it names exists in the script, word for word`, async () => {
+    const level = load(file);
+    const script = JSON.parse(
+      readFileSync(fileURLToPath(new URL("../audio/lines.json", import.meta.url)), "utf8")
+    );
+    const byId = new Map(script.lines.map((line) => [line.id, line]));
+
+    assert.ok(byId.has(level.intro), `${file}: intro clip ${level.intro} is not in the script`);
+
+    for (const g of level.gossip) {
+      const entry = byId.get(g.line);
+      assert.ok(entry, `${file}: gossip clip ${g.line} is not in the script`);
+      assert.equal(
+        entry.text, g.text,
+        `${file}: ${g.line} is spoken as "${entry.text}" but shown as "${g.text}"`
+      );
+      assert.equal(
+        entry.voice, g.speaker,
+        `${file}: ${g.line} is spoken by "${entry.voice}" but attributed to "${g.speaker}"`
+      );
+    }
+
+    // Reactions are not listed in the level file — playout.js derives them from the
+    // speaker and a mood, as `<clipTag>_<guest>_<mood><variant>`. Deriving them the same
+    // way here is the only way to catch a missing reaction before a dinner playout does.
+    const tag = `l${String(level.id).padStart(2, "0")}`;
+    for (const guest of level.guests) {
+      for (const mood of ["happy", "annoyed", "fight"]) {
+        for (const variant of [1, 2]) {
+          const id = `${tag}_${guest}_${mood}${variant}`;
+          assert.ok(byId.has(id), `${file}: reaction clip ${id} is not in the script`);
+        }
+      }
+    }
   });
 
   test(`${file}: every rule is heard from reliable gossip`, async () => {

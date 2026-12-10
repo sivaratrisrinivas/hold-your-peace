@@ -54,6 +54,12 @@
       "style": "shout"
     },
     {
+      "id": "l01_lata_1",
+      "voice": "lata",
+      "text": "Ask Meena. She's been keeping score.",
+      "style": "whisper"
+    },
+    {
       "id": "l01_lata_happy1",
       "voice": "lata",
       "text": "This table will do nicely.",
@@ -90,6 +96,12 @@
       "style": "shout"
     },
     {
+      "id": "l01_ravi_1",
+      "voice": "ravi",
+      "text": "I'll sit anywhere. Just not near the speakers.",
+      "style": "whisper"
+    },
+    {
       "id": "l01_ravi_happy1",
       "voice": "ravi",
       "text": "Good spot, this one.",
@@ -124,6 +136,12 @@
       "voice": "ravi",
       "text": "Take it outside!",
       "style": "shout"
+    },
+    {
+      "id": "l01_priya_1",
+      "voice": "priya",
+      "text": "Everyone's been whispering since they arrived.",
+      "style": "whisper"
     },
     {
       "id": "l01_priya_happy1",
