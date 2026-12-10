@@ -91,8 +91,19 @@ export function whyText(result) {
 }
 
 export function createPlayout({ level, player, hall, guests, overlay, camera, timing = TIMING }) {
-  // The prefix every reaction clip for this level carries: "l01_meena_fight1" for level 1.
-  const clipTag = `l${String(level.id).padStart(2, "0")}`;
+  // Reactions are keyed by the character, not by the level: "react_meena_fight1", not
+  // "l01_meena_fight1".
+  //
+  // A winge about a chair is the same sentence in any hall. Making it per-level meant
+  // every one of the twelve levels re-recorded six lines for every guest in it — 300
+  // clips saying "Good spot, this one" over and over — at about a third of the whole
+  // audio budget, for something no player can hear the difference in, because nobody
+  // holds two levels' chair-complaints side by side. Per character, each guest has six
+  // reaction lines for the whole game, and the ones generated for level 1 already exist,
+  // so the reuse costs nothing.
+  //
+  // The gossip line stays level-specific (it reveals that level's rules), and so does the
+  // host's intro. Only the reactions are shared.
   const blobById = new Map(guests.map((blob) => [blob.id, blob]));
 
   // The why-lines currently standing, with the table each belongs to, so they can be
@@ -143,8 +154,8 @@ export function createPlayout({ level, player, hall, guests, overlay, camera, ti
       // The picker is keyed by guest and mood, so a guest with two lines for a mood
       // alternates them rather than repeating one all dinner.
       const line = player.pick(`${guest}:${kind}`, [
-        `${clipTag}_${guest}_${kind}1`,
-        `${clipTag}_${guest}_${kind}2`,
+        `react_${guest}_${kind}1`,
+        `react_${guest}_${kind}2`,
       ]);
       // A chime on a happy table and a crash on a bad one, under the first voice. docs/02
       // asks for the fight to be a fight; the plate is what makes it one with the sound

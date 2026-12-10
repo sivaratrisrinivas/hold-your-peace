@@ -155,13 +155,16 @@ for (const file of files) {
     }
 
     // Reactions are not listed in the level file — playout.js derives them from the
-    // speaker and a mood, as `<clipTag>_<guest>_<mood><variant>`. Deriving them the same
-    // way here is the only way to catch a missing reaction before a dinner playout does.
-    const tag = `l${String(level.id).padStart(2, "0")}`;
+    // speaker and a mood, as `react_<guest>_<mood><variant>`. Deriving them the same way
+    // here is the only way to catch a missing reaction before a dinner playout does.
+    //
+    // Deliberately not per-level: a reaction is part of a character's voice, so the same
+    // six clips serve every level they appear in (see playout.js). One character's
+    // reaction set is therefore checked once rather than once per level it appears in.
     for (const guest of level.guests) {
       for (const mood of ["happy", "annoyed", "fight"]) {
         for (const variant of [1, 2]) {
-          const id = `${tag}_${guest}_${mood}${variant}`;
+          const id = `react_${guest}_${mood}${variant}`;
           assert.ok(byId.has(id), `${file}: reaction clip ${id} is not in the script`);
         }
       }

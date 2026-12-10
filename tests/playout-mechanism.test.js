@@ -148,7 +148,7 @@ test("the two guests in the grudge are the ones who fight", async () => {
 
   await serveAndDrive(playout, player, [badTable([level.rules[0]])], [["meena", "lata"]]);
 
-  assert.deepEqual(plays(player), ["l01_meena_fight1", "l01_lata_fight1"]);
+  assert.deepEqual(plays(player), ["react_meena_fight1", "react_lata_fight1"]);
   // A plate crash under the fight, so the table reads as a fight with the sound down too.
   assert.ok(player.events.some((e) => e.what === "effect" && e.id === "sfx_crash"));
 });
