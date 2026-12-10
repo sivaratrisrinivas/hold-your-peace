@@ -25,29 +25,55 @@ const files = readdirSync(dir).filter((name) => name.endsWith(".json")).sort();
 // file is data, not a module with behaviour of its own.
 const load = (file) => JSON.parse(readFileSync(dir + file, "utf8"));
 
-// Every way the level's guests can be spread over its tables, subject to each table's
-// seat count. At 16 guests over 4 tables that is 4^16 = 4 billion, so this only stays
-// cheap because it stops as soon as one happy seating is found — see `hasSolution`.
-function seatings(level) {
+// A search for one seating that keeps every table happy, without listing them all.
+//
+// The obvious way to answer docs/02's "at least one seating makes every table happy" is
+// to build every seating and look through them. That does not survive level 12: 16
+// guests over four tables of four is 63,063,000 distinct seatings, and materialising them
+// is gigabytes of arrays and minutes of work. The check would go from free to a build
+// nobody waits for, on exactly the level that has to exist — 12 is in the keep-list, so
+// cutting levels cannot get around it.
+//
+// So the search hands each *complete* seating to the score as it is built, and stops the
+// moment one comes back happy. The count is kept so a level with no solution can still
+// say how much was searched. It stops early only on success, so "no seating keeps every
+// table happy" is still the result of looking at all of them.
+//
+// The pruning is what makes the unsolvable case affordable, and it borrows the score's
+// own judgement rather than restating it. `evaluate` ignores any rule whose second guest
+// is not seated yet, so run on an unfinished seating it reports a rule the moment that
+// rule can no longer be saved. And a broken rule stays broken: guests are only ever added
+// to the tables, never moved, so two people already sharing a table (a hate) or already
+// on two different ones (a split couple, a child away from a parent) cannot be separated
+// or brought together by anything placed afterwards. A branch whose partial seating
+// already scores a broken rule therefore contains no solution, and is abandoned.
+//
+// Asking `evaluate` rather than re-checking the rules by hand is deliberate: this file
+// must not hold a second, quietly different copy of what "broken" means.
+function findHappySeating(level) {
   const capacity = level.tables.map((table) => table.seats);
-  const out = [];
   const tables = level.tables.map(() => []);
+  let tried = 0; // complete seatings scored
+  let pruned = 0; // partial seatings abandoned as already broken
+  let found = null;
 
   function place(guestIndex) {
     if (guestIndex === level.guests.length) {
-      out.push(tables.map((table) => [...table]));
+      tried += 1;
+      if (peaceScore(evaluate(level.rules, tables)) === 3) found = tables.map((t) => [...t]);
       return;
     }
-    for (let t = 0; t < capacity.length; t++) {
+    for (let t = 0; t < capacity.length && !found; t++) {
       if (tables[t].length >= capacity[t]) continue;
       tables[t].push(level.guests[guestIndex]);
-      place(guestIndex + 1);
+      if (evaluate(level.rules, tables).every((table) => table.ok)) place(guestIndex + 1);
+      else pruned += 1;
       tables[t].pop();
     }
   }
 
   place(0);
-  return out;
+  return { seating: found, tried, pruned };
 }
 
 test(`level files found: ${files.join(", ") || "none"}`, () => {
@@ -165,13 +191,13 @@ for (const file of files) {
 
   test(`${file}: at least one seating keeps every table happy`, async () => {
     const level = load(file);
-    const every = seatings(level);
+    const { seating, tried, pruned } = findHappySeating(level);
 
-    assert.ok(every.length > 0, `${file}: no seating fits ${level.guests.length} guests`);
-    const solution = every.find((seating) => peaceScore(evaluate(level.rules, seating)) === 3);
     assert.ok(
-      solution,
-      `${file}: none of its ${every.length} possible seatings keeps every table happy`
+      seating,
+      `${file}: no seating of ${level.guests.length} guests over ` +
+        `${level.tables.length} tables keeps every table happy ` +
+        `(${tried} scored, ${pruned} partial seatings pruned as already broken)`
     );
   });
 }
