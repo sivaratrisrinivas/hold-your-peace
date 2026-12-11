@@ -85,12 +85,19 @@ export function createScreens({ onStart, onPlay, onRetry, onNext, onLevels }) {
     current = level.id;
     hideAll();
     hud.hidden = false;
+    // The notebook is the level's own record of what was overheard, so it belongs to the
+    // level screen and comes back with it.
+    notebook.hidden = false;
   }
 
   function showResults({ level, rings: earned, broken, next }) {
     current = level.id;
     upcoming = next;
-    hud.hidden = true;
+    // The results panel is the whole screen now, so every piece of level chrome goes.
+    // `hideAll` rather than just hiding the HUD: the panel's backdrop is deliberately
+    // translucent, so anything left up behind it blends with it instead of being covered,
+    // and reads as a smear of grey text across the score.
+    hideAll();
 
     resultsTitle.textContent = `${level.id}. ${level.title}`;
     resultsRings.textContent = rings(earned);
@@ -121,11 +128,23 @@ export function createScreens({ onStart, onPlay, onRetry, onNext, onLevels }) {
     resultsScreen.hidden = false;
   }
 
+  // Everything that belongs to the game *under* a panel, as opposed to the panels
+  // themselves. The notebook is level chrome: it records what was overheard in the level
+  // on screen, so it is up during play and comes down with it.
+  //
+  // It is hidden here rather than by main.js because two owners of "what is on screen"
+  // is how it came to be left up over the results panel: main.js hid it when a level was
+  // torn down, this file hid the rest when a panel went up, and the results panel is
+  // shown without tearing the level down — so its handler was the one that ran, and the
+  // notebook stayed up behind a translucent panel and showed through as grey text.
+  const notebook = document.querySelector("#notebook");
+
   function hideAll() {
     titleScreen.hidden = true;
     levelsScreen.hidden = true;
     resultsScreen.hidden = true;
     hud.hidden = true;
+    notebook.hidden = true;
   }
 
   // Cards are delegated from the grid rather than bound one by one, so a rebuilt grid

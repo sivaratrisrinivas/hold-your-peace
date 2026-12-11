@@ -207,6 +207,24 @@ test("clear() takes the lines down and tells the hall to forget its marks", asyn
   assert.ok(hall.marks.some((m) => m.what === "clear"), "the hall was told to clear its marks");
 });
 
+// lowerWhyLines is what the results screen calls before the panel comes up. It differs
+// from clear() in exactly one way that matters: it leaves the hall's own verdict alone.
+// The rings and the cross faces are the room still saying which tables went wrong, and
+// the results panel repeats that in words — so blanking them here would take the evidence
+// away at the moment the player is reading it.
+test("lowerWhyLines takes the cards down but leaves the hall's marks standing", async () => {
+  const { player, overlay, hall, playout } = build();
+
+  await serveAndDrive(playout, player, [badTable([level.rules[0]])], [["meena", "lata"]]);
+  assert.equal(overlay.text.length, 1, "the unhappy table left a line up");
+  const marksBefore = hall.marks.length;
+
+  playout.lowerWhyLines();
+  assert.equal(overlay.removed.length, 1, "the line was handed back to be removed");
+  assert.equal(overlay.removed[0], overlay.lines[0], "the same element it was given");
+  assert.equal(hall.marks.length, marksBefore, "the hall was NOT told to clear its marks");
+});
+
 test("serving twice at once is refused, rather than run over itself", async () => {
   const { player, playout } = build();
 

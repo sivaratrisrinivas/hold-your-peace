@@ -149,7 +149,8 @@ const overlay = {
 const counter = document.querySelector("#seated");
 const serveButton = document.querySelector("#serve");
 const score = document.querySelector("#score");
-const notebookPanel = document.querySelector("#notebook");
+// #notebook is not looked up here: screens.js owns the level chrome, including the
+// notebook's visibility. See the note in unloadLevel.
 
 // --- progress ---------------------------------------------------------------
 
@@ -195,10 +196,10 @@ function unloadLevel() {
   player.stop();
   player.ambience(null);
   subtitle.clear();
-  // The notebook is the record of what was heard *in this level*, so it goes with the
-  // level: left up, it would sit over the level select describing a hall that is not
-  // there any more. Its entries are cleared when the next level loads.
-  notebookPanel.hidden = true;
+  // The notebook is not hidden here. It is level chrome, so screens.js shows and hides it
+  // with the rest of the chrome when a panel goes up or a level starts — and having this
+  // file make it invisible as well is what let it be left up over the results panel: two
+  // owners meant the one that ran was the one that did not know about the panel.
   score.hidden = true;
   current = null;
 }
@@ -257,7 +258,6 @@ function loadLevel(id) {
   // The camera is framed from this hall's own extent, so a four-table level is framed as
   // wide as it needs and a two-table level is not lost in the middle of the frame.
   placeCamera(hall);
-  notebookPanel.hidden = false;
 }
 
 // --- the camera -------------------------------------------------------------
@@ -350,6 +350,12 @@ serveButton.addEventListener("click", async () => {
     // showing at once left the old score showing through the panel's blurred backdrop —
     // the same number twice, one of them half-visible, which reads as a fault.
     score.hidden = true;
+    // The cards over the tables go for the same reason: the panel's backdrop is
+    // translucent, so a card left standing blends with it rather than being covered, and
+    // its text reads as a grey smear across the score. The rings and the cross faces stay
+    // — those are the hall still showing which tables went wrong, and they are what the
+    // panel is reporting on.
+    current.playout.lowerWhyLines();
     screens.showResults({
       level,
       rings: earned,
@@ -457,7 +463,6 @@ renderer.setSize(innerWidth, innerHeight, false);
 camera.aspect = innerWidth / innerHeight;
 camera.updateProjectionMatrix();
 screens.showTitle();
-notebookPanel.hidden = true;
 requestAnimationFrame(frame);
 
 // A hook for driving the game from outside: where each guest and chair is on screen, and

@@ -210,6 +210,21 @@ export function createPlayout({ level, player, hall, guests, overlay, camera, ti
     }
   }
 
+  // Take the why-lines down without disturbing anything else. The results panel is
+  // translucent, so a card left standing behind it blends with it rather than being
+  // covered, and its text reads as a grey smear across the score.
+  //
+  // Separate from clear() on purpose: clear() also puts the floor rings out and every face
+  // back to calm, which is right when the seating changes — those marks describe chairs
+  // that are no longer there — but wrong here, because a finished dinner is exactly the
+  // state the player is being asked to read. The rings and the cross faces are the hall
+  // still saying which tables went wrong; only the cards leave, because the results panel
+  // says the same thing in words.
+  function lowerWhyLines() {
+    for (const { element } of standing) overlay?.remove(element);
+    standing.length = 0;
+  }
+
   // Take every why-line down and forget it. Called when the seating changes: a why-line
   // explains the chairs that were on the table when dinner was served, so leaving one up
   // over a table the player has since rearranged would be explaining a seating that is no
@@ -256,5 +271,5 @@ export function createPlayout({ level, player, hall, guests, overlay, camera, ti
     return mine === generation ? results : null;
   }
 
-  return { serve, clear, place, get running() { return running; } };
+  return { serve, clear, lowerWhyLines, place, get running() { return running; } };
 }
