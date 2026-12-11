@@ -92,10 +92,10 @@ canvas { display: block; width: 100vw; height: 100vh; }
    hall, and giving them one look means the game reads as one screen with two states
    rather than two screens that happen to share a palette. */
 
-#levels, #results { position: fixed; inset: 0; display: grid; place-items: center;
+#levels, #results, #title { position: fixed; inset: 0; display: grid; place-items: center;
   background: rgba(10, 8, 6, .62); backdrop-filter: blur(3px); overflow: auto;
   padding: 24px 16px; box-sizing: border-box; }
-#levels[hidden], #results[hidden] { display: none; }
+#levels[hidden], #results[hidden], #title[hidden] { display: none; }
 #hud[hidden] { display: none; }
 
 .panel { width: min(880px, 100%); padding: 26px 30px 30px;
@@ -105,10 +105,79 @@ canvas { display: block; width: 100vw; height: 100vh; }
   letter-spacing: .01em; color: #fff6e8; }
 .panel h2 { margin: 0 0 6px; font: 600 26px/1.2 Georgia, "Times New Roman", serif;
   color: #fff6e8; }
-.tagline { margin: 6px 0 0; font: 500 17px/1.4 Georgia, "Times New Roman", serif;
-  color: #e8a0bf; }
+/* The tagline used to live under this heading; it is on the invitation card now, so its
+   rule went with it rather than being left behind styling nothing. */
 .blurb { margin: 14px 0 22px; max-width: 56ch; font: 400 15px/1.5 system-ui, sans-serif;
   color: rgba(255, 246, 232, .78); }
+
+/* The level select is a screen *under* the game's title, so its heading is a screen
+   heading rather than the game's name — the invitation card above carries that. */
+#levels h1 { font-size: 30px; }
+
+/* --- the title card ---------------------------------------------------------
+   A wedding invitation, and the first thing on screen. It is the one light thing in the
+   game: cream stock, marigold and gold ornament, against a dark warm hall. That contrast
+   is the point — it should read as a card someone sent you, not as a menu, because the
+   invitation is the game's whole premise. Drawn in CSS rather than shipped as an image,
+   so there is no request between the first frame and the title (docs/04). */
+
+.invite { width: min(540px, 100%); padding: 26px 34px 34px; text-align: center;
+  /* Without this the 34px side padding is added *outside* the 540px width, so a narrow
+     window renders a card wider than the space it was given and it hangs off the edge. */
+  box-sizing: border-box;
+  background: linear-gradient(#fdf7ea, #f6ecd8);
+  border: 1px solid #d9b877; border-radius: 6px;
+  /* The double rule of a printed invitation: a second line inside the first, which is
+     what makes the edge read as a card rather than as a panel. */
+  box-shadow: inset 0 0 0 5px #fdf7ea, inset 0 0 0 6px rgba(201, 138, 46, .5),
+    0 22px 60px rgba(0, 0, 0, .6);
+  animation: invite-in .5s ease-out both; }
+
+/* A string of marigold beads along the top edge. Two offset circles on a repeating tile:
+   enough to read as a garland at a glance without being a drawing to maintain. */
+.invite-garland { display: block; height: 12px; margin: -8px 0 16px;
+  background-image:
+    radial-gradient(circle at 6px 6px, #e8a33d 3.2px, rgba(0, 0, 0, 0) 3.6px),
+    radial-gradient(circle at 18px 8px, #d4761f 2.6px, rgba(0, 0, 0, 0) 3px);
+  background-size: 24px 12px; background-repeat: repeat-x; }
+
+.invite-kicker { margin: 0 0 10px; font: 500 12px/1 system-ui, sans-serif;
+  letter-spacing: .22em; text-transform: uppercase; color: #9a6a2a; }
+
+.invite-name { margin: 0; font: 600 46px/1.08 Georgia, "Times New Roman", serif;
+  letter-spacing: .005em; color: #3a2416; }
+
+.invite-tagline { margin: 10px 0 0; font: italic 500 19px/1.3 Georgia, "Times New Roman", serif;
+  color: #a8496f; }
+
+/* A rule with a small lozenge at its centre, the way an invitation separates its lines. */
+.invite-rule { display: flex; align-items: center; gap: 11px; margin: 20px 0 18px; }
+.invite-rule::before, .invite-rule::after { content: ""; height: 1px; flex: 1; }
+.invite-rule::before { background: linear-gradient(90deg, rgba(201, 138, 46, 0), #c98a2e); }
+.invite-rule::after { background: linear-gradient(90deg, #c98a2e, rgba(201, 138, 46, 0)); }
+.invite-rule span { width: 7px; height: 7px; flex: none; transform: rotate(45deg);
+  background: #c98a2e; }
+
+.invite-note { margin: 0 0 26px; font: 400 15px/1.5 system-ui, sans-serif; color: #6b5236; }
+
+/* Start is the one thing to press, so it is a filled button rather than an outline, and
+   it is the only element on this screen with a hover state. */
+#start { font: 600 17px/1 system-ui, sans-serif; padding: 13px 44px; border: 1px solid #a86f16;
+  border-radius: 999px; cursor: pointer; color: #2f1c08; background: linear-gradient(#f0bd5c, #e0a437);
+  box-shadow: 0 3px 0 #a86f16; transition: transform .12s ease, filter .12s ease; }
+#start:hover { filter: brightness(1.06); transform: translateY(-1px); }
+#start:active { transform: translateY(1px); box-shadow: 0 1px 0 #a86f16; }
+#start:focus-visible { outline: 2px solid #3a2416; outline-offset: 3px; }
+
+/* The card rises into place once. Under reduced motion it is simply there. */
+@keyframes invite-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite { animation: none; }
+  #start, #start:hover, #start:active { transform: none; }
+}
 
 /* The grid: twelve cards, wide enough for a title beside a number. */
 #level-grid { display: grid; gap: 10px;

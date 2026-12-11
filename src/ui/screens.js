@@ -1,5 +1,5 @@
-// The screens around the game: choosing a level, and what happened after dinner. Plain
-// DOM over the canvas, per docs/04 — the hall keeps rendering underneath.
+// The screens around the game: the title card, choosing a level, and what happened after
+// dinner. Plain DOM over the canvas, per docs/04 — the hall keeps rendering underneath.
 //
 // Only the *decisions* live here: which level to play, whether to retry, where to go
 // next. Actually loading a level is main.js's job, so this file never touches the scene
@@ -11,7 +11,8 @@ function rings(s, total = 3) {
   return "●".repeat(s) + "○".repeat(Math.max(0, total - s));
 }
 
-export function createScreens({ onPlay, onRetry, onNext, onLevels }) {
+export function createScreens({ onStart, onPlay, onRetry, onNext, onLevels }) {
+  const titleScreen = document.querySelector("#title");
   const levelsScreen = document.querySelector("#levels");
   const levelGrid = document.querySelector("#level-grid");
   const resultsScreen = document.querySelector("#results");
@@ -26,6 +27,13 @@ export function createScreens({ onPlay, onRetry, onNext, onLevels }) {
   // Next button's handler, so the button never has to re-derive them from the DOM.
   let current = null;
   let upcoming = null;
+
+  // The title card, and the only screen with no decision on it beyond "begin". It is
+  // shown at boot and never returned to, so it has no state of its own.
+  function showTitle() {
+    hideAll();
+    titleScreen.hidden = false;
+  }
 
   // Rebuild the grid every time it is shown rather than patching it: the rings change as
   // levels are played, and twelve cards is small enough that a rebuild is simpler than
@@ -114,6 +122,7 @@ export function createScreens({ onPlay, onRetry, onNext, onLevels }) {
   }
 
   function hideAll() {
+    titleScreen.hidden = true;
     levelsScreen.hidden = true;
     resultsScreen.hidden = true;
     hud.hidden = true;
@@ -127,9 +136,10 @@ export function createScreens({ onPlay, onRetry, onNext, onLevels }) {
     onPlay(Number(card.dataset.level));
   });
 
+  document.querySelector("#start").addEventListener("click", () => onStart());
   document.querySelector("#retry").addEventListener("click", () => onRetry(current));
   nextButton.addEventListener("click", () => upcoming && onNext(upcoming));
   backButton.addEventListener("click", () => onLevels());
 
-  return { showLevels, showLevel, showResults, hideAll };
+  return { showTitle, showLevels, showLevel, showResults, hideAll };
 }

@@ -9,13 +9,34 @@
   <body>
     <canvas id="game"></canvas>
 
+    <!-- The title card: a wedding invitation, and the only thing on screen at boot
+         (docs/02, screen 1). Deliberately spare — it is an invitation, and an invitation
+         does not explain itself. What the player has to work out ("hover to overhear")
+         is the level select's job, which is the very next screen. Start goes there rather
+         than straight into level 1, so a returning player can pick any level they have
+         opened. Nothing here is an image, so it is on screen with the first frame. -->
+    <div id="title" hidden>
+      <div class="invite">
+        <span class="invite-garland" aria-hidden="true"></span>
+        <p class="invite-kicker">You are cordially invited to</p>
+        <h1 class="invite-name">Hold Your Peace</h1>
+        <p class="invite-tagline">Till dessert do us part.</p>
+        <div class="invite-rule" aria-hidden="true"><span></span></div>
+        <p class="invite-note">A seating puzzle in twelve weddings.</p>
+        <button id="start" type="button">Start</button>
+      </div>
+    </div>
+
     <!-- The level select. Twelve cards, drawn from the level files, with the rings earned
-         on each. It is the first thing on screen: docs/02 wants a title card before it,
-         which is not built yet. -->
+         on each. It follows the title card, and is where the game explains itself. -->
     <div id="levels" hidden>
       <div class="panel">
-        <h1>Hold Your Peace</h1>
-        <p class="tagline">Till dessert do us part.</p>
+        <!-- The title and tagline were this panel's headline before the title card
+             existed; both now live there, and repeating them here would put the same
+             words on screen twice in a row and read as the first screen failing to
+             advance. What is left is the job this screen actually has: which level, and
+             the one instruction the game cannot teach by being played. -->
+        <h1>Choose a level</h1>
         <p class="blurb">Seat the guests so nobody starts a fight. Hover over one to
           overhear them — the grudges are only ever spoken.</p>
         <div id="level-grid" role="list"></div>

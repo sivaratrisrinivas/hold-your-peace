@@ -55,6 +55,10 @@ const cameraDirection = new THREE.Vector3(0, -0.63, -0.78).normalize();
 // played and thrown away — the previous version of this file built its hall at module
 // load, which is exactly what made a second level impossible.
 let current = null; // { level, hall, seating, gossip, playout, dispose }
+// The level-1 furniture the title card is shown over, until the first level replaces it.
+// Kept separate from `current` because it is not a level: nothing is seated on it, no
+// guest exists, and the HUD is not on screen. Null once loadLevel has disposed it.
+let titleHall = null;
 
 // The audio graph is built once and outlives every level: the platform's mute state, the
 // unlocked AudioContext and the fetched clip buffers are all things a level should not
@@ -154,18 +158,33 @@ const notebookPanel = document.querySelector("#notebook");
 let progress = readProgress(localStorage);
 
 const screens = createScreens({
+  // Start goes to the level select, not into level 1. The select is where the game says
+  // how it is played, and a returning player with eight levels open wants the list, not
+  // level 1 again.
+  onStart: () => showLevelSelect(),
   onPlay: (id) => loadLevel(id),
   onRetry: (id) => id !== null && loadLevel(id),
   onNext: (id) => loadLevel(id),
   onLevels: () => {
     unloadLevel();
-    screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+    showLevelSelect();
   },
 });
+
+// The level list, with the rings earned so far. Every route back to it goes through here
+// so the grid is always rebuilt from the progress that is current at that moment.
+function showLevelSelect() {
+  screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+}
 
 // --- loading a level --------------------------------------------------------
 
 function unloadLevel() {
+  // The title card's furniture goes the first time any level loads, and stays gone: the
+  // title is shown once at boot, so there is nothing to rebuild it for. Freed here rather
+  // than in loadLevel so it cannot be forgotten by a caller added later — this runs
+  // before the `!current` return below, which is exactly the state the title leaves.
+  if (titleHall) { titleHall.dispose(); titleHall = null; }
   if (!current) return;
   // Listeners first: the seating's dispose removes the pointer handlers it added, and
   // without that every level played would leave another set on the window.
@@ -259,8 +278,11 @@ function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
-  if (!current) return;
-  const { hall } = current;
+  // Whichever hall is on screen: the level being played, or the title card's furniture
+  // before the first level has loaded. `cameraDistance` was set for that same hall by
+  // placeCamera, so the two always describe one another.
+  const hall = current?.hall ?? titleHall;
+  if (!hall) return;
   // Portrait and very narrow windows shrink the horizontal field of view, so pull back
   // just far enough to keep the seating framed. A wider window is left alone.
   const needed = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / camera.aspect;
@@ -387,7 +409,7 @@ addEventListener("keydown", (event) => {
     }
     case "Escape": {
       unloadLevel();
-      screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+      showLevelSelect();
       break;
     }
     default: break;
@@ -417,13 +439,24 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
-// The title-less start: the level select, with level 1 open. docs/02 wants a title card
-// before this; until it lands, going straight to the list is the honest thing — a player
-// sees what there is to play rather than a screen that says nothing.
+// The boot: the title card, over the room it is inviting you into.
+//
+// The hall behind it is level 1 furniture, built and framed exactly as it is in play and
+// then simply left unoccupied. A flat colour would be less to run, but the invitation is
+// the game's whole pitch and a dark warm hall with marigolds lit behind a cream card says
+// "Indian wedding" before a word is read — which is the one thing the first screen has to
+// do. It costs one hall build at boot, and loadLevel disposes it the moment a level
+// starts, so nothing is double-held.
+//
+// It is built here rather than inside showTitle because a level build is this file's job,
+// not the screens': screens.js only decides which panel is on top (see its header).
+titleHall = buildHall(scene, LEVELS[0].tables);
+placeCamera(titleHall);
+
 renderer.setSize(innerWidth, innerHeight, false);
 camera.aspect = innerWidth / innerHeight;
 camera.updateProjectionMatrix();
-screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+screens.showTitle();
 notebookPanel.hidden = true;
 requestAnimationFrame(frame);
 
