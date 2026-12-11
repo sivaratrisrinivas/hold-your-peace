@@ -282,6 +282,36 @@ export function buildHall(scene, levelTables) {
     clearMarks() {
       for (const ring of rings) ring.visible = false;
     },
+    // Give the hall's GPU memory back. A level is built afresh each time one is chosen,
+    // so without this every level played leaves a hall's worth of buffers and textures
+    // behind — and a player working through twelve levels would carry all twelve at once.
+    //
+    // Three.js does not free these on its own: removing a mesh from the graph stops it
+    // being drawn but leaves its geometry and material allocated, because the same
+    // geometry is usually still in use elsewhere. Here nothing is shared across halls, so
+    // everything under the group can go, collected through a Set because the same
+    // geometry and material objects are used by many meshes — a chair's seat geometry is
+    // one buffer shared by every chair, and disposing it once is enough.
+    //
+    // The bulb strands are InstancedMeshes whose material is made per strand inside
+    // addBulbs, so they are picked up by the same traversal rather than tracked by hand.
+    dispose() {
+      const geometries = new Set();
+      const materialsSeen = new Set();
+      hall.traverse((object) => {
+        if (object.geometry) geometries.add(object.geometry);
+        const material = object.material;
+        if (Array.isArray(material)) material.forEach((m) => materialsSeen.add(m));
+        else if (material) materialsSeen.add(material);
+        // The key light's shadow map is the single largest allocation in the hall — a
+        // 2048x2048 depth texture — and it is not a geometry or a material, so the two
+        // sets above would miss it and leave one per level played.
+        object.shadow?.map?.dispose();
+      });
+      for (const g of geometries) g.dispose();
+      for (const m of materialsSeen) m.dispose();
+      scene.remove(hall);
+    },
   };
 }
 

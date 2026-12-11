@@ -86,3 +86,78 @@ canvas { display: block; width: 100vw; height: 100vh; }
 #notebook-empty { margin: 0; font: 400 13px/1.4 system-ui, sans-serif;
   color: rgba(255, 246, 232, .5); font-style: italic; }
 #notebook-empty[hidden] { display: none; }
+
+/* --- the level select and the results panel ---------------------------------
+   One panel style for both: they are the same kind of thing, a card of text over the
+   hall, and giving them one look means the game reads as one screen with two states
+   rather than two screens that happen to share a palette. */
+
+#levels, #results { position: fixed; inset: 0; display: grid; place-items: center;
+  background: rgba(10, 8, 6, .62); backdrop-filter: blur(3px); overflow: auto;
+  padding: 24px 16px; box-sizing: border-box; }
+#levels[hidden], #results[hidden] { display: none; }
+#hud[hidden] { display: none; }
+
+.panel { width: min(880px, 100%); padding: 26px 30px 30px;
+  background: rgba(24, 14, 8, .9); border: 1px solid rgba(255, 246, 232, .16);
+  border-radius: 20px; box-shadow: 0 18px 60px rgba(0, 0, 0, .55); }
+.panel h1 { margin: 0; font: 600 40px/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: .01em; color: #fff6e8; }
+.panel h2 { margin: 0 0 6px; font: 600 26px/1.2 Georgia, "Times New Roman", serif;
+  color: #fff6e8; }
+.tagline { margin: 6px 0 0; font: 500 17px/1.4 Georgia, "Times New Roman", serif;
+  color: #e8a0bf; }
+.blurb { margin: 14px 0 22px; max-width: 56ch; font: 400 15px/1.5 system-ui, sans-serif;
+  color: rgba(255, 246, 232, .78); }
+
+/* The grid: twelve cards, wide enough for a title beside a number. */
+#level-grid { display: grid; gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+
+.level-card { display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 10px; padding: 12px 14px; text-align: left; cursor: pointer;
+  background: rgba(255, 246, 232, .07); color: #fff6e8;
+  border: 1px solid rgba(255, 246, 232, .14); border-radius: 12px;
+  font: 500 15px/1.3 system-ui, sans-serif;
+  transition: transform .12s ease, background .12s ease, border-color .12s ease; }
+.level-card:hover:not(:disabled) { background: rgba(255, 246, 232, .13);
+  border-color: rgba(232, 160, 191, .6); transform: translateY(-1px); }
+.level-card:active:not(:disabled) { transform: translateY(0); }
+.level-card:focus-visible { outline: 2px solid #fff6e8; outline-offset: 2px; }
+/* A locked level is dimmed but still readable: it is a promise of what is coming, not a
+   secret, and its title is part of what a player is working toward. */
+.level-card:disabled { cursor: default; opacity: .42; }
+.level-number { font: 700 17px/1 Georgia, "Times New Roman", serif; color: #ffd6a5;
+  min-width: 1.4em; }
+.level-title { flex: 1; min-width: 0;
+  /* Wraps rather than clipping: "One-way street" and "The quiet one" are level names a
+     player has to be able to read, and an ellipsis turned both into guesses. The card
+     holds two lines so a wrapped title does not push its neighbours out of line. */
+  white-space: normal; overflow-wrap: break-word;
+  min-height: 2.6em; display: flex; align-items: center; }
+.level-rings { font-size: 13px; letter-spacing: .06em; color: #8fd694; }
+
+/* The results panel: the score, then why, then the ways on. */
+#results-rings { margin: 0 0 18px; font: 600 30px/1 system-ui, sans-serif;
+  letter-spacing: .1em; color: #8fd694; }
+#results-why { display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+.results-why-line, .results-clean { margin: 0; padding: 10px 14px; border-radius: 10px;
+  font: 500 15px/1.45 Georgia, "Times New Roman", serif; }
+/* The same red edge the why-card carried over its table, so the line reads as the same
+   statement in its second home. */
+.results-why-line { color: #fff6e8; background: rgba(242, 95, 92, .13);
+  border-left: 3px solid rgba(242, 95, 92, .75); }
+.results-clean { color: rgba(255, 246, 232, .72); font-style: italic; }
+
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.buttons button { font: 600 15px/1 system-ui, sans-serif; padding: 11px 20px; border: 0;
+  border-radius: 999px; cursor: pointer; color: #2a1c14; background: #e8a0bf;
+  transition: transform .12s ease, filter .12s ease; }
+.buttons button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.buttons button:active { transform: translateY(0); }
+.buttons button:focus-visible { outline: 2px solid #fff6e8; outline-offset: 2px; }
+/* Next carries the emphasis; Retry and All levels are the quieter ways on. */
+#next { background: #8fd694; }
+#retry, #back-to-levels { background: rgba(255, 246, 232, .16); color: #fff6e8; }
+/* No Next at the end of the game, so the button leaves rather than sitting there dead. */
+#next[hidden] { display: none; }

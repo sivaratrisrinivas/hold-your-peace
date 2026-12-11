@@ -1,14 +1,22 @@
 import * as THREE from "three";
 import { og } from "@opengamehq/sdk";
 import manifest from "../opengame.json";
-import level1 from "./data/levels/01.json";
+import { LEVELS, levelById, nextLevelId } from "./data/levels/index.js";
 import { buildHall } from "./scene/hall.js";
 import { createSeating } from "./game/seating.js";
 import { evaluate, peaceScore } from "./game/rules.js";
 import { createPlayer } from "./audio/player.js";
 import { createGossip } from "./game/gossip.js";
 import { createPlayout } from "./game/playout.js";
+import { createScreens } from "./ui/screens.js";
 import { characterById } from "./data/cast.js";
+import {
+  readProgress,
+  writeProgress,
+  recordResult,
+  ringsFor,
+  isUnlocked,
+} from "./game/progress.js";
 
 // The platform handshake. Outside OpenGame this resolves straight away with a local
 // mock, so `npm run dev` works with no account. Passing the manifest lets the mock's
@@ -33,20 +41,6 @@ scene.fog = new THREE.Fog(0x2a1c14, 26, 60);
 
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 
-// The level being played. Everything that differs between levels — how many tables, how
-// many chairs, who is at the wedding — is in the level file, so the hall is built from
-// `level.tables` and the queue from `level.guests`. There is no level select yet; this
-// is the one level that loads.
-//
-// The import is a static one rather than a fetch: the level is a module, so it is in the
-// bundle, it needs no request, and the first frame draws offline. docs/04 wants levels
-// read as data files, and a bundled JSON file is still a data file — the only cost is
-// that a new level means a rebuild, which a 12-level game with a 3-second load can pay.
-const level = level1;
-
-const hall = buildHall(scene, level.tables);
-const seating = createSeating(scene, hall.seats, level);
-
 // The camera is fixed: it never moves or turns during play, which keeps dragging simple
 // because a point under the mouse maps to the same spot on the floor every frame.
 //
@@ -55,38 +49,24 @@ const seating = createSeating(scene, hall.seats, level);
 // about 39 degrees above the floor — shallow enough to see faces and chairs side-on,
 // which seating decisions are read from, rather than a near-overhead plan view.
 const cameraDirection = new THREE.Vector3(0, -0.63, -0.78).normalize();
-const cameraDistance = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.06;
 
-function placeCamera() {
-  camera.position.copy(hall.center).addScaledVector(cameraDirection, -cameraDistance);
-  camera.lookAt(hall.center);
-}
+// Everything about the level now being played, replaced wholesale by loadLevel. Held in
+// one object rather than a scatter of consts because a level is a thing that is loaded,
+// played and thrown away — the previous version of this file built its hall at module
+// load, which is exactly what made a second level impossible.
+let current = null; // { level, hall, seating, gossip, playout, dispose }
 
-function resize() {
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  // Portrait and very narrow windows shrink the horizontal field of view, so pull back
-  // just far enough to keep the seating framed. A wider window is left alone.
-  const needed = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / camera.aspect;
-  camera.position.copy(hall.center).addScaledVector(cameraDirection, -Math.max(cameraDistance, needed * 1.04));
-  camera.lookAt(hall.center);
-}
-addEventListener("resize", resize);
-placeCamera();
-resize();
-
-// Input is bound only now, because picking needs the camera that placeCamera just set.
-seating.bind(camera);
-
-const state = { paused: false };
-
-// --- audio + gossip ---------------------------------------------------------
-//
-// The player speaks; gossip decides what is said and what that teaches you. Both are
-// built before anything hovers, because the host's opening line is queued as the level
-// loads and would otherwise be thrown away.
+// The audio graph is built once and outlives every level: the platform's mute state, the
+// unlocked AudioContext and the fetched clip buffers are all things a level should not
+// throw away and re-fetch when the player picks the next one.
 const player = createPlayer();
+
+// --- the DOM the game talks to ----------------------------------------------
+//
+// Each of these is a small object with a method or two rather than a reference to an
+// element: the gossip and playout modules say *what* to show and *where* it belongs in
+// the world, and this file decides how that becomes a div. That seam is what lets those
+// modules be tested with no document at all.
 
 const subtitleElement = document.querySelector("#subtitle");
 const subtitle = {
@@ -107,14 +87,22 @@ const subtitle = {
 const notebookList = document.querySelector("#notebook-entries");
 const notebookEmpty = document.querySelector("#notebook-empty");
 const notebook = {
+  // Cleared at the start of every level: the notebook is what you have learned *in this
+  // level*, and a grudge heard two levels ago is not a fact about this seating.
+  reset() {
+    notebookList.replaceChildren();
+    notebookEmpty.hidden = false;
+  },
   add(entry) {
     const row = document.createElement("li");
     if (!entry.reliable) row.className = "unreliable";
     const mark = document.createElement("span");
     mark.className = "mark";
     mark.textContent = entry.mark;
-    const names = [characterById.get(entry.a)?.name ?? entry.a,
-      characterById.get(entry.b)?.name ?? entry.b];
+    const names = [
+      characterById.get(entry.a)?.name ?? entry.a,
+      characterById.get(entry.b)?.name ?? entry.b,
+    ];
     row.append(mark, document.createTextNode(`${names[0]} — ${names[1]}`));
     if (!entry.reliable) {
       const tag = document.createElement("span");
@@ -127,41 +115,6 @@ const notebook = {
   },
 };
 
-const gossip = createGossip({ level, player, subtitle, notebook });
-
-// Hover is the entry point: seating fires onHover exactly once per guest the pointer
-// enters, so one entry is one line. Moving off everyone stops the line and clears the
-// subtitle rather than letting a half-heard sentence hang.
-seating.state.onHover = (guest) => { gossip.hear(guest?.id ?? null); };
-
-// The hall's own sound, and the host's first line. Both ask for clips that have not
-// been fetched yet; the player holds them until the first click or key press, because
-// no browser will play a sound before the player has touched the page.
-player.ambience("sfx_hall");
-player.play(level.intro);
-// The first gesture unlocks audio. Every control in the game is a pointer or a key, so
-// binding it on the window catches whichever the player reaches for first.
-addEventListener("pointerdown", () => player.unlock(), { capture: true });
-addEventListener("keydown", () => player.unlock(), { capture: true });
-
-// Seating state, in one place: how many guests are down, and whether dinner may be
-// served. Serve is gated on a full seating, which is also what the level check assumes
-// when it searches for a seating that works.
-//
-// The score is cleared the moment a guest moves again, so a number on screen always
-// describes the chairs that are on screen right now rather than a seating the player
-// has since undone.
-const counter = document.querySelector("#seated");
-const serveButton = document.querySelector("#serve");
-const score = document.querySelector("#score");
-
-// Dinner. The reactions, the floor rings, the why-lines over unhappy tables and the beat
-// between tables all live in playout.js; this file owns only what is on the page.
-//
-// The overlay is the one piece of the DOM the playout talks to, and it is a four-method
-// interface rather than a reference to the element: the playout says what to show and where
-// in the world it belongs, and this decides how that becomes a div. Keeping the DOM behind
-// that seam is what lets the playout be tested with no document.
 const overlayElement = document.querySelector("#overlay");
 const overlay = {
   add({ text, mood }) {
@@ -182,42 +135,158 @@ const overlay = {
   remove(element) {
     element.remove();
   },
+  // Every why-line goes when a level does. They are absolutely-positioned children of a
+  // fixed layer, so one left behind would hang over the next level's hall.
+  clear() {
+    overlayElement.replaceChildren();
+  },
 };
-const playout = createPlayout({
-  level, player, hall, guests: seating.guests, overlay, camera,
+
+const counter = document.querySelector("#seated");
+const serveButton = document.querySelector("#serve");
+const score = document.querySelector("#score");
+const notebookPanel = document.querySelector("#notebook");
+
+// --- progress ---------------------------------------------------------------
+
+// localStorage is behind the readProgress/writeProgress pair, which swallow the ways it
+// can fail (private mode, cookies blocked), so progress not saving never stops a level.
+let progress = readProgress(localStorage);
+
+const screens = createScreens({
+  onPlay: (id) => loadLevel(id),
+  onRetry: (id) => id !== null && loadLevel(id),
+  onNext: (id) => loadLevel(id),
+  onLevels: () => {
+    unloadLevel();
+    screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+  },
 });
 
-function showSeated() {
-  const seated = seating.state.seatedCount;
-  counter.textContent = `Seated ${seated} / ${seating.guests.length}`;
-  serveButton.disabled = seated !== seating.guests.length;
-  // The score and the why-lines both describe one particular seating. Moving a guest
-  // after dinner has been served makes them stale — a number with no seating under it —
-  // so they go when the seating does. `playout.clear()` puts the guests' faces back too,
-  // since dinner is what made them cross.
+// --- loading a level --------------------------------------------------------
+
+function unloadLevel() {
+  if (!current) return;
+  // Listeners first: the seating's dispose removes the pointer handlers it added, and
+  // without that every level played would leave another set on the window.
+  current.seating.dispose();
+  current.hall.dispose();
+  current.playout.clear();
+  overlay.clear();
+  player.stop();
+  player.ambience(null);
+  subtitle.clear();
+  // The notebook is the record of what was heard *in this level*, so it goes with the
+  // level: left up, it would sit over the level select describing a hall that is not
+  // there any more. Its entries are cleared when the next level loads.
+  notebookPanel.hidden = true;
   score.hidden = true;
-  playout.clear();
+  current = null;
 }
-seating.state.onChange = showSeated;
-showSeated();
+
+function loadLevel(id) {
+  const level = levelById.get(id);
+  if (!level) return;
+
+  unloadLevel();
+
+  const hall = buildHall(scene, level.tables);
+  const seating = createSeating(scene, hall.seats, level);
+  const playout = createPlayout({
+    level, player, hall, guests: seating.guests, overlay, camera,
+  });
+  const gossip = createGossip({ level, player, subtitle, notebook });
+
+  seating.bind(camera);
+
+  // Hover is the entry point: seating fires onHover exactly once per guest the pointer
+  // enters, so one entry is one line. Moving off everyone stops the line and clears the
+  // subtitle rather than letting a half-heard sentence hang.
+  seating.state.onHover = (guest) => { gossip.hear(guest?.id ?? null); };
+
+  // Seating state, in one place: how many guests are down, and whether dinner may be
+  // served. Serve is gated on a full seating, which is also what the level check assumes
+  // when it searches for a seating that works.
+  //
+  // The score is cleared the moment a guest moves again, so a number on screen always
+  // describes the chairs that are on screen right now rather than a seating the player
+  // has since undone.
+  // The score belongs to one seating, so it goes when the seating does. Both callers of
+  // this are the same rule: a guest moved, or a level loaded.
+  seating.state.onChange = () => {
+    const seated = seating.state.seatedCount;
+    counter.textContent = `Seated ${seated} / ${seating.guests.length}`;
+    serveButton.disabled = seated !== seating.guests.length;
+    score.hidden = true;
+    playout.clear();
+  };
+
+  notebook.reset();
+  score.hidden = true;
+  counter.textContent = `Seated 0 / ${seating.guests.length}`;
+  serveButton.disabled = true;
+
+  // The hall's own sound, and the host's first line — both for this level. `ambience` is
+  // idempotent in the player: asking again for the loop already playing does not restart
+  // it, so the room does not hiccup between levels.
+  player.ambience("sfx_hall");
+  player.play(level.intro);
+
+  current = { level, hall, seating, playout, gossip };
+
+  screens.showLevel(level);
+  // The camera is framed from this hall's own extent, so a four-table level is framed as
+  // wide as it needs and a two-table level is not lost in the middle of the frame.
+  placeCamera(hall);
+  notebookPanel.hidden = false;
+}
+
+// --- the camera -------------------------------------------------------------
+
+let cameraDistance = 1;
+
+function placeCamera(hall) {
+  cameraDistance = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.06;
+  frameHall(hall);
+}
+
+function frameHall(hall) {
+  camera.position.copy(hall.center).addScaledVector(cameraDirection, -cameraDistance);
+  camera.lookAt(hall.center);
+}
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  if (!current) return;
+  const { hall } = current;
+  // Portrait and very narrow windows shrink the horizontal field of view, so pull back
+  // just far enough to keep the seating framed. A wider window is left alone.
+  const needed = (hall.radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / camera.aspect;
+  camera.position.copy(hall.center).addScaledVector(
+    cameraDirection,
+    -Math.max(cameraDistance, needed * 1.04)
+  );
+  camera.lookAt(hall.center);
+}
+addEventListener("resize", resize);
 
 // A why-line is positioned in screen space, which the window can change under it. The
 // camera is fixed and the tables do not move, so this only has to run when the window
 // changes shape — not every frame.
-addEventListener("resize", () => playout.place());
+addEventListener("resize", () => current?.playout.place());
 
-// Serve dinner: score the seating, watch every table take its turn, then put the peace
-// score up. The score lands *after* the playout, because the point of serving is watching
-// the tables — a number arriving before anyone had spoken would make the reactions
-// decoration. The why-lines stay up over the tables through the score, so the number can
-// be read against the reasons still on screen.
+// --- serving dinner ---------------------------------------------------------
+
 let serving = false;
 
 serveButton.addEventListener("click", async () => {
-  if (serving) return;
+  if (serving || !current) return;
   serving = true;
   serveButton.disabled = true;
 
+  const { level, playout, seating } = current;
   const tables = seating.byTable();
   const results = evaluate(level.rules, tables);
   const played = await playout.serve(results, tables);
@@ -227,20 +296,52 @@ serveButton.addEventListener("click", async () => {
   // you work out which table is unhappy. Without this the button would stay dead after the
   // first playout and the score could never be re-read against a new seating.
   serveButton.disabled = false;
+  if (!current || current.level !== level) return;
 
   // A dinner the player interrupted by moving a guest comes back null, and gets no score:
   // the rings and why-lines for that seating have already been cleared, so a number here
   // would be the only thing on screen still describing chairs that have changed.
   if (!played) return;
 
-  const rings = peaceScore(results);
-  const broken = results.reduce((count, table) => count + table.broken.length, 0);
+  const earned = peaceScore(results);
+  const broken = results.flatMap((table) => table.broken);
+
+  // Progress is written before the results screen is shown, so the card the player is
+  // about to go back to already shows the rings they just earned.
+  progress = recordResult(progress, level.id, earned);
+  writeProgress(localStorage, progress);
 
   score.innerHTML = "";
-  score.append(`Peace ${"●".repeat(rings)}${"○".repeat(3 - rings)} — `);
-  score.append(broken === 0 ? "no rules broken" : `${broken} rule${broken === 1 ? "" : "s"} broken`);
+  score.append(`Peace ${"●".repeat(earned)}${"○".repeat(3 - earned)} — `);
+  score.append(
+    broken.length === 0
+      ? "no rules broken"
+      : `${broken.length} rule${broken.length === 1 ? "" : "s"} broken`
+  );
   score.hidden = false;
+
+  // The results panel follows the score after a beat, so the rings and the why-lines over
+  // the tables are seen first and the panel does not cover the dinner it is reporting on.
+  setTimeout(() => {
+    if (!current || current.level !== level) return;
+    // The panel repeats the rings, so the strip beneath it goes when it arrives. Both
+    // showing at once left the old score showing through the panel's blurred backdrop —
+    // the same number twice, one of them half-visible, which reads as a fault.
+    score.hidden = true;
+    screens.showResults({
+      level,
+      rings: earned,
+      broken,
+      // Next goes to the level after this one in the list, not to the furthest unlocked:
+      // a player replaying level 3 wants level 4, not the frontier they already reached.
+      next: nextLevelId(level.id),
+    });
+  }, 900);
 });
+
+// --- platform wiring --------------------------------------------------------
+
+const state = { paused: false };
 
 // The page pauses the game when its tab is hidden or its own menu is open.
 og.onPause((paused) => { state.paused = paused; });
@@ -248,6 +349,52 @@ og.onPause((paused) => { state.paused = paused; });
 // whatever comes after it does not start loud. The player read the platform's current
 // mute state when it was built, so this only has to handle changes.
 og.audio.onHostMute((muted) => player.setMuted(muted));
+
+// The first gesture unlocks audio. Every control in the game is a pointer or a key, so
+// binding it on the window catches whichever the player reaches for first.
+addEventListener("pointerdown", () => player.unlock(), { capture: true });
+addEventListener("keydown", () => player.unlock(), { capture: true });
+
+// Keyboard, per docs/02: R retry, N next, Esc back to the level list, Space replay the
+// last line heard, M mute. Bound on the window and ignored while a level is not on
+// screen, so a key press on the level select cannot start a dinner nobody can see.
+addEventListener("keydown", (event) => {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  // M is a global mute and works on the level list too, since that is where a player
+  // would reach for it before starting.
+  if (event.key === "m" || event.key === "M") {
+    player.setMuted(!player.muted);
+    return;
+  }
+  const text = event.target;
+  // A key press aimed at a focused button is the player using that button, not the game.
+  // Without this, Space on a focused "Serve dinner" would replay a line *and* serve.
+  if (text instanceof HTMLElement && text.tagName === "BUTTON") return;
+  if (document.querySelector("#levels").hidden === false) return;
+  if (!current) return;
+  switch (event.key) {
+    case "r": case "R": loadLevel(current.level.id); break;
+    case "n": case "N": {
+      const next = nextLevelId(current.level.id);
+      if (next) loadLevel(next);
+      break;
+    }
+    case " ": {
+      // Space scrolls the page by default, and on a focused button it clicks it.
+      event.preventDefault();
+      current.gossip.replayLast();
+      break;
+    }
+    case "Escape": {
+      unloadLevel();
+      screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+      break;
+    }
+    default: break;
+  }
+});
+
+// --- the loop ---------------------------------------------------------------
 
 // Timer rather than Clock, which three.js deprecated in r183. Connecting it to the
 // document gives a zero step while the tab is hidden, so a long absence does not land
@@ -259,7 +406,9 @@ let readySent = false;
 
 function frame() {
   timer.update();
-  if (!state.paused) seating.update(timer.getDelta(), timer.getElapsed());
+  if (!state.paused && current) {
+    current.seating.update(timer.getDelta(), timer.getElapsed());
+  }
   renderer.render(scene, camera);
 
   // Tell the page the first playable frame is on screen. It measures time to
@@ -268,4 +417,32 @@ function frame() {
   requestAnimationFrame(frame);
 }
 
+// The title-less start: the level select, with level 1 open. docs/02 wants a title card
+// before this; until it lands, going straight to the list is the honest thing — a player
+// sees what there is to play rather than a screen that says nothing.
+renderer.setSize(innerWidth, innerHeight, false);
+camera.aspect = innerWidth / innerHeight;
+camera.updateProjectionMatrix();
+screens.showLevels(progress, LEVELS, isUnlocked, ringsFor);
+notebookPanel.hidden = true;
 requestAnimationFrame(frame);
+
+// A hook for driving the game from outside: where each guest and chair is on screen, and
+// which level is loaded. Nothing in the game reads this — it exists so that an automated
+// check can drag a guest onto a chair and serve a dinner the way a player would, without
+// guessing at screen coordinates or re-deriving three's projection and drifting from it.
+//
+// Deliberately narrow: it exposes positions and the loaded level's id, not the modules or
+// the scene, so it cannot become an alternative way to reach game state.
+window.__game = {
+  get level() { return current?.level.id ?? null; },
+  get guests() { return current?.seating.guests ?? []; },
+  get seats() { return current?.hall.seats ?? []; },
+  project(world) {
+    const point = new THREE.Vector3(world.x, world.y, world.z).project(camera);
+    return {
+      x: (point.x * 0.5 + 0.5) * innerWidth,
+      y: (-point.y * 0.5 + 0.5) * innerHeight,
+    };
+  },
+};

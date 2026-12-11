@@ -63,6 +63,9 @@ export function createSeating(scene, seats, level) {
 
   // Set once main.js knows its camera. Input cannot be handled before then.
   let camera = null;
+  // The teardown bind() installs, so dispose() can take this level's pointer handlers
+  // off the window when the level is left.
+  let removeListeners = null;
   // Last known pointer position, so hover can be recomputed on release without waiting
   // for the mouse to move again.
   const lastPointer = { x: 0, y: 0 };
@@ -152,7 +155,12 @@ export function createSeating(scene, seats, level) {
   function bind(cam) {
     camera = cam;
 
-    addEventListener("pointermove", (event) => {
+    // Named rather than inline so they can be removed again. A level is loaded by calling
+    // bind on a fresh seating, and if the old seating's listeners were left on the window
+    // every drag would fire once per level ever played — a guest picked up four times on
+    // the fourth level. `dispose` is what stops that, and main.js calls it when a level
+    // is left.
+    const onMove = (event) => {
       setPointer(event);
 
       if (state.held) {
@@ -167,9 +175,9 @@ export function createSeating(scene, seats, level) {
       }
 
       applyHover();
-    });
+    };
 
-    addEventListener("pointerdown", (event) => {
+    const onDown = (event) => {
       if (event.button !== 0 || !camera) return;
       // Only the scene takes part. The button is the one element over the canvas, and a
       // click on it bubbles to here — picking a guest up behind it would drag a chair's
@@ -189,7 +197,7 @@ export function createSeating(scene, seats, level) {
       event.target?.setPointerCapture?.(event.pointerId);
       const point = pointerOnFloor();
       if (point) state.dragPoint.copy(point);
-    });
+    };
 
     // pointercancel is the same ending as pointerup — a touch gesture stealing the
     // pointer, or the page losing it — and must not leave a guest stuck in mid-air.
@@ -220,8 +228,35 @@ export function createSeating(scene, seats, level) {
       refreshHover();
       state.onChange?.(state.seatedCount);
     };
+
+    addEventListener("pointermove", onMove);
+    addEventListener("pointerdown", onDown);
     addEventListener("pointerup", release);
     addEventListener("pointercancel", release);
+
+    // Stored rather than returned and forgotten: `dispose` on the way out is the same
+    // function, so main.js can tear a level down without holding what `bind` gave back.
+    removeListeners = function dispose() {
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerdown", onDown);
+      removeEventListener("pointerup", release);
+      removeEventListener("pointercancel", release);
+      // Anything mid-drag is put down first: a guest left `held` keeps its root lifted
+      // and would still be following a pointer that no longer belongs to this level.
+      if (state.held) {
+        state.held.held = false;
+        state.held = null;
+      }
+      for (const guest of guests) scene.remove(guest.root);
+    };
+    return removeListeners;
+  }
+
+  // A level's guests and their pointer handlers, given back. Called when a level is left;
+  // without it every level played would leave another set of listeners on the window.
+  function dispose() {
+    removeListeners?.();
+    removeListeners = null;
   }
 
   function update(dt, time) {
@@ -241,5 +276,5 @@ export function createSeating(scene, seats, level) {
     return tables;
   }
 
-  return { guests, seats, state, bind, update, byTable };
+  return { guests, seats, state, bind, update, byTable, dispose };
 }

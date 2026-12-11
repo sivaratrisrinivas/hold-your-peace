@@ -8,7 +8,21 @@
   </head>
   <body>
     <canvas id="game"></canvas>
-    <div id="hud">
+
+    <!-- The level select. Twelve cards, drawn from the level files, with the rings earned
+         on each. It is the first thing on screen: docs/02 wants a title card before it,
+         which is not built yet. -->
+    <div id="levels" hidden>
+      <div class="panel">
+        <h1>Hold Your Peace</h1>
+        <p class="tagline">Till dessert do us part.</p>
+        <p class="blurb">Seat the guests so nobody starts a fight. Hover over one to
+          overhear them — the grudges are only ever spoken.</p>
+        <div id="level-grid" role="list"></div>
+      </div>
+    </div>
+
+    <div id="hud" hidden>
       <span id="seated"></span>
       <button id="serve" type="button" disabled>Serve dinner</button>
     </div>
@@ -29,11 +43,27 @@
 
     <!-- Only what has actually been heard, filled in as it is heard. An empty list is
          the honest state at the start of a level: you know nothing yet. -->
-    <aside id="notebook" aria-label="Notebook">
+    <aside id="notebook" aria-label="Notebook" hidden>
       <h2>Notebook</h2>
       <ol id="notebook-entries"></ol>
       <p id="notebook-empty">Hover a guest to overhear them.</p>
     </aside>
+
+    <!-- What dinner came to. The why-lines are repeated here because the cards over the
+         tables are cleared with the level; this is where a player can read them at their
+         own pace, which is the readability safety net docs/02 asks for. -->
+    <div id="results" hidden>
+      <div class="panel">
+        <h2 id="results-title"></h2>
+        <p id="results-rings" aria-label="Peace score"></p>
+        <div id="results-why"></div>
+        <div class="buttons">
+          <button id="retry" type="button">Retry</button>
+          <button id="next" type="button">Next level</button>
+          <button id="back-to-levels" type="button">All levels</button>
+        </div>
+      </div>
+    </div>
 
     <script type="module" src="./src/main.js"></script>
   </body>

@@ -242,6 +242,10 @@ export function createPlayer() {
   // The hall, looping quietly underneath everything. Asked for before the first gesture
   // the same way a voice line can be, and started by unlock() rather than lost.
   async function startAmbience(id) {
+    // Already the loop that is playing: leave it alone. Every level asks for the hall as
+    // it loads, and restarting it would cut the room for a beat at exactly the moment the
+    // player is arriving — the one seam the ambience must not have.
+    if (ambienceSource && ambienceId === id) return;
     const buffer = await load(id);
     if (!buffer || ambienceId !== id) return;
     stopAmbience();

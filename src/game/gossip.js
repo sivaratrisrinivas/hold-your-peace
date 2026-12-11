@@ -44,6 +44,12 @@ export function createGossip({ level, player, subtitle, notebook }) {
 
   // Called with the guest the pointer has just entered, or null when it left everyone.
   // Returns the line it played, or null when this guest has nothing to say.
+  // The last line actually played, so it can be heard again without finding the speaker
+  // in the hall. docs/02 gives the game a "replay the last heard line" key, and this is
+  // what it replays — the line, not the speaker, because a guest with several lines has
+  // moved on to the next one by the time the player reaches for the key.
+  let lastHeard = null;
+
   async function hear(speaker) {
     token += 1;
     const mine = token;
@@ -61,6 +67,7 @@ export function createGossip({ level, player, subtitle, notebook }) {
     const index = (told.get(speaker) ?? 0) % lines.length;
     told.set(speaker, index + 1);
     const entry = lines[index];
+    lastHeard = { speaker, entry };
 
     subtitle?.show({ speaker, text: entry.text });
     record(entry);
@@ -73,5 +80,24 @@ export function createGossip({ level, player, subtitle, notebook }) {
     return entry;
   }
 
-  return { hear, entries };
+  // Say the last line again, subtitle and all. Deliberately does not advance the speaker's
+  // place in their own lines and does not record anything: this is a repeat of something
+  // already heard, so it must not teach the notebook a second time or walk the player past
+  // a line they have not had yet.
+  //
+  // Silently does nothing when nothing has been heard, which is the honest behaviour at
+  // the start of a level — a key that showed an empty subtitle would be worse than a key
+  // that did nothing.
+  async function replayLast() {
+    if (!lastHeard) return null;
+    token += 1;
+    const mine = token;
+    const { speaker, entry } = lastHeard;
+    subtitle?.show({ speaker, text: entry.text });
+    await player.play(entry.line, { duck: true });
+    if (mine === token) subtitle?.hide();
+    return entry;
+  }
+
+  return { hear, replayLast, entries };
 }
